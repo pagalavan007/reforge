@@ -124,6 +124,7 @@ export function profileReadiness(background: MatchBackground | null | undefined)
   missing: string[];
   background: CleanBackground;
 };
+export function profileDirectorySearchTerms(background: MatchBackground | null | undefined, limit?: number): string[];
 export function scoreFounder(background: MatchBackground | null | undefined, card: MatchCandidate | null | undefined, options?: MatchOptions): FounderMatch;
 export function compareMatches(a: FounderMatch, b: FounderMatch): number;
 export function rankFounderCards(background: MatchBackground | null | undefined, cards: readonly MatchCandidate[] | null | undefined, options?: MatchOptions): FounderMatch[];

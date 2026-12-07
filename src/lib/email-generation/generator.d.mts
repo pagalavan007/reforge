@@ -1,7 +1,7 @@
 export type EmailPurpose = "internship" | "job" | "collaboration" | "introduction";
-export type EmailTone = "professional" | "friendly" | "concise";
+export type EmailTone = "professional" | "friendly" | "concise" | "confident" | "formal" | "conversational";
 export type EmailLength = "short" | "standard" | "detailed";
-export type EmailGenerationOperation = "generate" | "improve_selection" | "shorten" | "expand" | "subject_lines";
+export type EmailGenerationOperation = "generate" | "improve_selection" | "shorten" | "expand" | "subject_lines" | "change_tone" | "rewrite";
 export type EmailGenerationInput = {
   operation?: EmailGenerationOperation; purpose?: EmailPurpose; tone?: EmailTone; length?: EmailLength;
   founderSlug?: string; startupSlug?: string; currentBody?: string; selectedText?: string;
@@ -33,5 +33,5 @@ export type EmailGenerationResult =
   | { ok: false; error: string; code: string };
 export function generateEmail(input: unknown, profile?: unknown, context?: unknown): EmailGenerationResult;
 export function resolveEmailGenerationProvider(configured?: string, environment?: Record<string, string | undefined>):
-  | { ok: true; name: "local" }
+  | { ok: true; name: "local" | "openai" }
   | { ok: false; code: "provider_key_missing" | "provider_unavailable"; message: string };
