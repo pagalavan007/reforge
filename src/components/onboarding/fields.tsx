@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent } from "react";
+import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
 import { addTag } from "./validation";
 
 /* Form controls for onboarding. They reuse the auth field styles (.rf-field*) so inputs look and
@@ -29,8 +29,44 @@ function Label({ id, htmlFor, text, optional }: { id?: string; htmlFor?: string;
   return (
     <label id={id} className="rf-field__label" htmlFor={htmlFor}>
       {text}
-      {optional && <span className="rf-ob__optional"> · Optional</span>}
+      {optional && <span className="rf-ob__optional">Optional</span>}
     </label>
+  );
+}
+
+/* --------------------------------------------------------------- section */
+
+/* Lower-case roman numerals mark sections inside a step, so they never read as step numbers. */
+const ROMAN = ["i", "ii", "iii", "iv", "v", "vi"] as const;
+
+/** A numbered, titled block of related fields. Purely structural: it adds no state and no validation. */
+export function FormSection({
+  index,
+  title,
+  blurb,
+  children,
+}: {
+  index: number;
+  title: string;
+  blurb?: string;
+  children: ReactNode;
+}) {
+  const id = useId();
+  return (
+    <section className="rf-ob__section" aria-labelledby={id}>
+      <header className="rf-ob__section-head">
+        <span className="rf-ob__section-no" aria-hidden="true">
+          {ROMAN[index - 1] ?? String(index)}
+        </span>
+        <div>
+          <h3 id={id} className="rf-ob__section-title">
+            {title}
+          </h3>
+          {blurb && <p className="rf-ob__section-blurb">{blurb}</p>}
+        </div>
+      </header>
+      {children}
+    </section>
   );
 }
 
@@ -217,9 +253,12 @@ export function ChipGroup({ label, name, options, values, onChange, onTouch, err
 
   return (
     <div className={`rf-field${error ? " has-error" : ""}`} data-field={name}>
-      <span id={`${id}-label`} className="rf-field__label">
-        {label}
-      </span>
+      <div className="rf-ob__label-row">
+        <span id={`${id}-label`} className="rf-field__label">
+          {label}
+        </span>
+        {values.length > 0 && <span className="rf-ob__count-pill">{values.length} selected</span>}
+      </div>
       <div
         className="rf-ob__chips"
         role="group"

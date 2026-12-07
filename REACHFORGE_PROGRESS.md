@@ -23,7 +23,7 @@ Updated 2026-12-08. Local source and unit test results are separate from hosted 
 
 ## Checks completed
 
-- `npm test` — 147 passed.
+- `npm test` — 149 passed.
 - `npm run lint -- --no-warn-ignored` — passed, no warnings.
 - `npm run build` — passed; Next.js compilation, TypeScript, and static page generation completed.
 - Directory migration generator syntax and fixture compatibility — passed in prior checks.

@@ -25,12 +25,13 @@ export function parseRemember(value: string | null | undefined): boolean {
 }
 
 /**
- * Rewrites the lifetime on cookie options Supabase wants to write. Deletions (maxAge 0 or an
- * expiry in the past) are passed through untouched so sign-out still clears everything.
+ * Rewrites the lifetime on cookie options Supabase wants to write. Supabase marks deletions with
+ * maxAge 0 (and, for compatibility, an expiry at the Unix epoch), so this stays deterministic
+ * during Next.js prerendering without consulting the current time.
  */
 export function withSessionLifetime(options: CookieOptions, remember: boolean): CookieOptions {
   const isDeletion =
-    options.maxAge === 0 || (options.expires instanceof Date && options.expires.getTime() <= Date.now());
+    options.maxAge === 0 || (options.expires instanceof Date && options.expires.getTime() <= 0);
   if (isDeletion) return options;
 
   const next: CookieOptions = { ...options };

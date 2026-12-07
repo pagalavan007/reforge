@@ -576,6 +576,14 @@ test("both discovery pages re-check the session and noindex themselves", () => {
   }
 });
 
+test("Saved Founders streams its request-time database read behind a local Suspense boundary", () => {
+  const text = read("src/app/(app)/saved-founders/page.tsx");
+  assert.match(text, /import \{ connection \} from "next\/server"/);
+  assert.match(text, /<Suspense fallback=/);
+  assert.match(text, /<SavedFoundersContent\s*\/>/);
+  assert.match(text, /await connection\(\);[\s\S]*?await listSavedFounders\(\)/);
+});
+
 test("the read model exposes no contact columns and no table is created", () => {
   const sql = read("supabase/migrations/20261207170000_directory_founder_discovery.sql").toLowerCase();
   assert.ok(!/\bemail\b|\bphone\b|\bmobile\b/.test(sql.replace(/--.*$/gm, "")), "no contact column in the view");

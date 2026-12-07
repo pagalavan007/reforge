@@ -69,7 +69,7 @@ export default function AuthenticatedAppLayout({ children }: { children: ReactNo
       fallback={
         <div
           className={`rf-landing rf-app ${landingFontClassName}`}
-          style={{ minHeight: "100svh", display: "grid", placeItems: "center", color: "rgba(233, 220, 203, 0.72)" }}
+          style={{ minHeight: "100svh", display: "grid", placeItems: "center", color: "rgba(214, 224, 242, 0.72)" }}
         >
           <p role="status">Loading workspace…</p>
         </div>

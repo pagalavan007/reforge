@@ -278,9 +278,10 @@ export function ResumeStep({
               </>
             ) : (
               <>
-                <svg className="rf-ob__drop-icon" viewBox="0 0 32 32" width="34" height="34" fill="none" aria-hidden="true">
-                  <path d="M16 22V7m0 0-5.5 5.5M16 7l5.5 5.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M6 20v3.5A2.5 2.5 0 0 0 8.5 26h15a2.5 2.5 0 0 0 2.5-2.5V20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <svg className="rf-ob__drop-icon" viewBox="0 0 48 48" width="52" height="52" fill="none" aria-hidden="true">
+                  <path d="M14 6h14l8 8v26a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                  <path d="M28 6v8h8" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                  <path d="M24 36V23m0 0-5 5m5-5 5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <span className="rf-ob__drop-title">{dragging ? "Release to add your resume" : "Drop your resume here"}</span>
                 <span className="rf-ob__drop-sub">or</span>
@@ -336,10 +337,29 @@ export function ResumeStep({
         />
       )}
 
-      <p className="rf-ob__fine">
-        PDF or DOCX, up to {RESUME_MAX_LABEL}. {RESUME_REQUIRED ? "" : "You can skip this for now. "}
-        The file is stored privately; text extraction happens locally in this browser and is not sent to an AI service.
-      </p>
+      <ul className="rf-ob__trust">
+        <li>
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M4 2.5h5l3 3v8a.5.5 0 0 1-.5.5h-7.5a.5.5 0 0 1-.5-.5v-10.5a.5.5 0 0 1 .5-.5Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+          </svg>
+          PDF or DOCX, up to {RESUME_MAX_LABEL}
+        </li>
+        <li>
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+            <rect x="3" y="7" width="10" height="6.5" rx="1.3" stroke="currentColor" strokeWidth="1.3" />
+            <path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+          Stored privately in your account
+        </li>
+        <li>
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+            <rect x="2.5" y="3" width="11" height="7.5" rx="1.2" stroke="currentColor" strokeWidth="1.3" />
+            <path d="M6 13.5h4M8 10.5v3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+          Text is read on this device and not sent to an AI service
+        </li>
+      </ul>
+      {!RESUME_REQUIRED && <p className="rf-ob__fine">You can skip this for now.</p>}
     </div>
   );
 }

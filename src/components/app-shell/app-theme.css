@@ -1,0 +1,423 @@
+/* ==========================================================================
+   ReachForge — app theme (onboarding + every signed-in screen)
+
+   Premium identity for the product: midnight ink foundation, cobalt interaction
+   accent, cool off-white and slate text, restrained mint (success) and amber
+   (warning).
+
+   SCOPE. Everything here is limited to `.rf-app` (the signed-in shell: dashboard,
+   discover, saved founders, email studio, outreach, profile, resume, settings) and
+   `.rf-ob` (onboarding). The landing page and the login / signup pages do not
+   render either class, so they are untouched.
+
+   HOW. The existing stylesheets read the shared palette variables (--a-*, --b-*,
+   --c-*, --rf-*). Re-pointing those variables at the new palette inside the two
+   scopes re-themes every component that uses them. The few rules that hard-code a
+   warm / purple colour are overridden by selector below. This file is imported
+   last by AppShell and OnboardingShell so it wins on order as well as specificity.
+   ========================================================================== */
+
+/* ---------- 1. tokens ---------------------------------------------------- */
+.rf-landing.rf-app.rf-app,
+.rf-landing.rf-auth.rf-ob {
+  /* legacy palette names -> new palette */
+  --a-royal: #13224a;
+  --a-orange: #6f97ff;
+  --a-ink: #0a1020;
+  --a-champagne: #e7ecf6;
+  --b-midnight: #0d1528;
+  --b-emerald: #12a37f;
+  --b-champagne: #d5deef;
+  --b-white: #f5f7fb;
+  --c-charcoal: #141c30;
+  --c-cobalt: #3566ee;
+  --c-vermilion: #e5645a;
+  --c-soft: #e8ecf4;
+
+  /* semantic tokens */
+  --rf-bg: #0a1020;
+  --rf-surface-1: rgba(255, 255, 255, 0.03);
+  --rf-surface-2: rgba(255, 255, 255, 0.055);
+  --rf-surface-3: rgba(255, 255, 255, 0.085);
+  --rf-surface-solid: #0f1830;
+  --rf-text-1: #eef2fa;
+  --rf-text-2: #b4bfd4;
+  --rf-text-3: #8693ad;
+  --rf-border-subtle: rgba(160, 180, 220, 0.1);
+  --rf-border: rgba(160, 180, 220, 0.16);
+  --rf-border-strong: rgba(160, 180, 220, 0.32);
+  --rf-accent: #3566ee;
+  --rf-accent-hover: #4a79ff;
+  --rf-accent-pressed: #2a56d4;
+  --rf-accent-soft: rgba(53, 102, 238, 0.16);
+  --rf-accent-text: #8fb0ff;
+  --rf-success: #3ccf9f;
+  --rf-warning: #e5a63a;
+  --rf-danger: #e5645a;
+  --rf-radius-sm: 8px;
+  --rf-radius-md: 10px;
+  --rf-radius-lg: 14px;
+  --rf-dur-fast: 120ms;
+  --rf-dur-base: 200ms;
+
+  /* variables the shells and screens already read */
+  --rf-text: rgba(214, 224, 242, 0.78);
+  --rf-hair: rgba(160, 180, 220, 0.14);
+  --rf-muted: rgba(190, 203, 228, 0.74);
+  --rf-subtle-line: rgba(160, 180, 220, 0.12);
+  --rf-surface: rgba(13, 21, 40, 0.86);
+
+  background: var(--rf-bg);
+  color: var(--rf-text-1);
+}
+
+.rf-landing.rf-auth.rf-ob {
+  --rf-focus: #8fb0ff;
+  --rf-info: #8fb0ff;
+  --rf-line: rgba(160, 180, 220, 0.3);
+  --rf-panel: rgba(13, 21, 40, 0.78);
+}
+
+:is(.rf-app, .rf-ob) ::selection { background: var(--rf-accent); color: #fff; }
+:is(.rf-app, .rf-ob) :focus-visible { outline: 2px solid #8fb0ff; outline-offset: 3px; }
+
+/* numbers always align */
+:is(.rf-app, .rf-ob) :is(table, [data-numeric], .rf-dash__metric-value, .rf-dash__percent, .rf-outreach__stat, .rf-ob__counter) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 2. shell ------------------------------------------------------ */
+.rf-app .rf-app__bg { background: var(--rf-bg); }
+.rf-app .rf-app__glow {
+  background:
+    radial-gradient(55% 40% at 12% 0%, rgba(30, 58, 130, 0.38), transparent 72%),
+    radial-gradient(40% 36% at 92% 6%, rgba(19, 34, 74, 0.5), transparent 70%);
+}
+.rf-app .rf-grain { opacity: 0.03; }
+
+.rf-app .rf-app-topbar { background: rgba(10, 16, 32, 0.88); }
+.rf-app .rf-app-topbar__trigger { border-radius: var(--rf-radius-sm); background: var(--rf-surface-2); }
+.rf-app .rf-app-topbar__trigger:hover { border-color: var(--rf-border-strong); background: var(--rf-surface-3); }
+.rf-app .rf-app-scrim { background: rgba(5, 9, 20, 0.7); }
+
+.rf-app .rf-sidebar { background: linear-gradient(180deg, #0d1528 0%, #0a1020 100%); border-right-color: var(--rf-border-subtle); }
+.rf-app .rf-sidebar__head, .rf-app .rf-sidebar__foot { border-color: var(--rf-border-subtle); }
+.rf-app .rf-sidebar__wordmark { font-size: 1.35rem; }
+
+.rf-app .rf-sidebar__collapse, .rf-app .rf-sidebar__mobile-close { border-radius: var(--rf-radius-sm); }
+.rf-app .rf-sidebar__collapse:hover { background: var(--rf-surface-3); border-color: var(--rf-border); }
+
+/* New Outreach: the single primary action in the shell */
+.rf-app .rf-sidebar__cta {
+  min-height: 2.6rem;
+  border-radius: var(--rf-radius-md);
+  background: var(--rf-accent);
+  color: #fff;
+  letter-spacing: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(3, 7, 18, 0.5), 0 8px 20px -10px rgba(53, 102, 238, 0.7);
+  transition: background-color var(--rf-dur-base) ease, transform var(--rf-dur-fast) var(--rf-ease), box-shadow var(--rf-dur-base) var(--rf-ease);
+}
+.rf-app .rf-sidebar__cta:hover { background: var(--rf-accent-hover); color: #fff; transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 1px 2px rgba(3, 7, 18, 0.5), 0 12px 26px -10px rgba(74, 121, 255, 0.75); }
+.rf-app .rf-sidebar__cta:active { background: var(--rf-accent-pressed); transform: translateY(0) scale(0.985); box-shadow: inset 0 1px 2px rgba(3, 7, 18, 0.3); }
+
+.rf-app .rf-sidebar__link { min-height: 2.5rem; border-radius: var(--rf-radius-sm); font-size: 0.875rem; }
+.rf-app .rf-sidebar__link:hover { background: var(--rf-surface-2); }
+.rf-app .rf-sidebar__link.is-active { background: rgba(53, 102, 238, 0.14); color: #fff; }
+.rf-app .rf-sidebar__link.is-active .rf-app-nav__icon { color: #8fb0ff; }
+.rf-app .rf-sidebar__avatar { background: rgba(53, 102, 238, 0.2); border-color: rgba(143, 176, 255, 0.35); color: #cfdcff; }
+.rf-app .rf-sidebar__logout { border-radius: var(--rf-radius-sm); }
+.rf-app .rf-sidebar__logout:hover:not(:disabled) { background: rgba(229, 100, 90, 0.12); }
+.rf-app .rf-sidebar__error { border-left-color: var(--rf-danger); }
+.rf-app .rf-sidebar.is-collapsed [data-tooltip]:hover::after,
+.rf-app .rf-sidebar.is-collapsed [data-tooltip]:focus-visible::after { background: #141c30; border-color: var(--rf-border-strong); border-radius: 6px; }
+
+.rf-app .rf-app__main { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+.rf-app .rf-app-page__title { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -0.02em; }
+.rf-app .rf-app-page__badge { background: var(--rf-accent-soft); border-color: rgba(143, 176, 255, 0.32); color: #b9ccff; }
+.rf-app .rf-app-page__panel { border-radius: var(--rf-radius-lg); background: var(--rf-surface-1); }
+
+/* ---------- 3. buttons ----------------------------------------------------
+   One system for every `.rf-btn` in the app, by importance:
+     primary (cobalt)  secondary (neutral outline)  light  ghost  danger  icon
+   Each has hover, pressed, disabled, keyboard focus and loading (aria-busy).   */
+:is(.rf-app, .rf-ob) .rf-btn {
+  gap: 0.7rem;
+  border: 0;
+  border-radius: var(--rf-radius-md);
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  transition:
+    transform var(--rf-dur-fast) var(--rf-ease),
+    box-shadow var(--rf-dur-base) var(--rf-ease),
+    background-color var(--rf-dur-base) ease,
+    color var(--rf-dur-base) ease;
+}
+:is(.rf-app, .rf-ob) .rf-btn--md { min-height: 2.5rem; padding: 0.5rem 0.5rem 0.5rem 1rem; font-size: 0.875rem; }
+:is(.rf-app, .rf-ob) .rf-btn--md:not(.has-disc) { padding-right: 1rem; }
+:is(.rf-app, .rf-ob) .rf-btn--lg { min-height: 2.9rem; padding: 0.55rem 0.55rem 0.55rem 1.25rem; font-size: 0.94rem; }
+:is(.rf-app, .rf-ob) .rf-btn:active { transform: translateY(0) scale(0.985); }
+:is(.rf-app, .rf-ob) .rf-btn:disabled,
+:is(.rf-app, .rf-ob) .rf-btn[aria-disabled="true"] { opacity: 0.45; box-shadow: none; transform: none; }
+:is(.rf-app, .rf-ob) .rf-btn .rf-btn__disc { border-radius: 7px; }
+:is(.rf-app, .rf-ob) .rf-btn--md .rf-btn__disc { width: 1.55rem; height: 1.55rem; }
+:is(.rf-app, .rf-ob) .rf-btn--lg .rf-btn__disc { width: 1.95rem; height: 1.95rem; }
+
+/* loading */
+:is(.rf-app, .rf-ob) .rf-btn[aria-busy="true"] { pointer-events: none; }
+:is(.rf-app, .rf-ob) .rf-btn[aria-busy="true"]::after {
+  content: "";
+  width: 0.95em;
+  height: 0.95em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: rf-theme-spin 0.7s linear infinite;
+}
+
+/* primary */
+:is(.rf-app, .rf-ob) .rf-btn--primary {
+  color: #fff;
+  background: var(--rf-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(3, 7, 18, 0.5), 0 8px 22px -10px rgba(53, 102, 238, 0.7);
+}
+:is(.rf-app, .rf-ob) .rf-btn--primary .rf-btn__disc { background: rgba(255, 255, 255, 0.16); color: #fff; }
+:is(.rf-app, .rf-ob) .rf-btn--primary:hover { background: var(--rf-accent-hover); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 1px 2px rgba(3, 7, 18, 0.5), 0 12px 28px -10px rgba(74, 121, 255, 0.75); }
+:is(.rf-app, .rf-ob) .rf-btn--primary:hover .rf-btn__disc { transform: none; background: rgba(255, 255, 255, 0.24); }
+:is(.rf-app, .rf-ob) .rf-btn--primary:active { background: var(--rf-accent-pressed); transform: translateY(0) scale(0.985); box-shadow: inset 0 1px 2px rgba(3, 7, 18, 0.3); }
+/* onboarding submit buttons keep their "busy" look instead of snapping back to the old red */
+.rf-ob .rf-auth__submit[aria-disabled="true"]:hover { background: var(--rf-accent); transform: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(3, 7, 18, 0.5), 0 8px 22px -10px rgba(53, 102, 238, 0.7); }
+
+/* secondary: neutral surface, hairline border (the old sweeping fill is retired) */
+:is(.rf-app, .rf-ob) .rf-btn--secondary { color: var(--rf-text-1); background: var(--rf-surface-2); box-shadow: inset 0 0 0 1px var(--rf-border); }
+:is(.rf-app, .rf-ob) .rf-btn--secondary::before { content: none; }
+:is(.rf-app, .rf-ob) .rf-btn--secondary .rf-btn__disc { background: var(--rf-surface-3); box-shadow: none; }
+:is(.rf-app, .rf-ob) .rf-btn--secondary:hover { color: #fff; background: var(--rf-surface-3); box-shadow: inset 0 0 0 1px var(--rf-border-strong); }
+:is(.rf-app, .rf-ob) .rf-btn--secondary:hover .rf-btn__disc { box-shadow: none; }
+:is(.rf-app, .rf-ob) .rf-btn--secondary:active { background: var(--rf-surface-2); }
+
+/* light */
+:is(.rf-app, .rf-ob) .rf-btn--light,
+:is(.rf-app, .rf-ob) .rf-btn--trial { color: var(--a-ink); background: var(--b-white); box-shadow: 0 1px 2px rgba(3, 7, 18, 0.4); }
+:is(.rf-app, .rf-ob) .rf-btn--light .rf-btn__disc,
+:is(.rf-app, .rf-ob) .rf-btn--trial .rf-btn__disc { background: var(--a-ink); color: var(--b-white); }
+:is(.rf-app, .rf-ob) .rf-btn--light:hover,
+:is(.rf-app, .rf-ob) .rf-btn--trial:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 8px 22px -10px rgba(214, 224, 242, 0.5); }
+
+/* ghost + danger + icon (available to any component that opts in) */
+:is(.rf-app, .rf-ob) .rf-btn--ghost { color: var(--rf-text-2); background: transparent; }
+:is(.rf-app, .rf-ob) .rf-btn--ghost:hover { color: #fff; background: var(--rf-surface-2); }
+:is(.rf-app, .rf-ob) .rf-btn--danger { color: #ffb4ad; background: rgba(229, 100, 90, 0.12); box-shadow: inset 0 0 0 1px rgba(229, 100, 90, 0.4); }
+:is(.rf-app, .rf-ob) .rf-btn--danger:hover { color: #fff; background: var(--rf-danger); box-shadow: inset 0 0 0 1px var(--rf-danger); }
+:is(.rf-app, .rf-ob) .rf-btn--icon { width: 2.5rem; min-height: 2.5rem; padding: 0; gap: 0; }
+
+/* ---------- 4. dashboard -------------------------------------------------- */
+.rf-app .rf-dash__title { font-size: clamp(1.9rem, 3.8vw, 2.7rem); letter-spacing: -0.022em; line-height: 1.08; }
+.rf-app .rf-dash__eyebrow { filter: none; color: var(--rf-accent-text); letter-spacing: 0.14em; }
+.rf-app .rf-dash__section-index { filter: none; color: var(--rf-accent-text); font-family: var(--rf-font-sans), sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.rf-app .rf-dash__section-title { font-family: var(--rf-font-sans), sans-serif; font-weight: 650; font-size: clamp(1.1rem, 1.7vw, 1.3rem); letter-spacing: -0.012em; }
+.rf-app .rf-dash__name::after { background: linear-gradient(90deg, var(--rf-accent), transparent); }
+
+.rf-app .rf-dash__metric { min-height: 9rem; border-radius: 12px; background: var(--rf-surface-1); border-color: var(--rf-border); }
+.rf-app .rf-dash__metric:hover,
+.rf-app .rf-dash__metric:focus-visible { transform: translateY(-1px); border-color: var(--rf-border-strong); background: rgba(53, 102, 238, 0.09); }
+.rf-app .rf-dash__metric-value { font-family: var(--rf-font-sans), sans-serif; font-weight: 600; font-size: clamp(2rem, 3.4vw, 2.6rem); letter-spacing: -0.03em; }
+.rf-app .rf-dash__percent { font-family: var(--rf-font-sans), sans-serif; font-weight: 600; font-size: 2.3rem; letter-spacing: -0.03em; }
+.rf-app .rf-dash__panel { border-radius: 12px; }
+.rf-app .rf-dash__bar-fill { background: linear-gradient(90deg, #3566ee, #6f97ff); }
+.rf-app .rf-dash__resume-icon { background: rgba(53, 102, 238, 0.2); }
+.rf-app .rf-dash__resume.is-missing .rf-dash__resume-icon { background: rgba(229, 166, 58, 0.16); color: #f0c36d; }
+.rf-app .rf-dash__step-link { color: var(--rf-accent-text); }
+.rf-app .rf-dash__badge--follow_up { border-color: rgba(229, 166, 58, 0.42); color: #f0c36d; }
+.rf-app .rf-dash__action { border-radius: 12px; }
+.rf-app .rf-dash__action:hover,
+.rf-app .rf-dash__action:focus-visible { background: rgba(53, 102, 238, 0.1); border-color: var(--rf-border-strong); }
+.rf-app .rf-dash__action:hover .rf-dash__action-icon { background: var(--rf-accent); color: #fff; }
+.rf-app .rf-dash__error { border-color: rgba(229, 100, 90, 0.34); border-left: 3px solid var(--rf-danger); background: rgba(229, 100, 90, 0.08); }
+
+/* ---------- 5. discover / founders ---------------------------------------- */
+.rf-app .rf-disc__title { font-size: clamp(1.9rem, 3.8vw, 2.7rem); letter-spacing: -0.022em; line-height: 1.08; }
+.rf-app .rf-disc__eyebrow { color: var(--rf-accent-text); }
+.rf-app .rf-disc__name { font-family: var(--rf-font-sans), sans-serif; font-weight: 650; font-size: clamp(1.1rem, 1.8vw, 1.3rem); letter-spacing: -0.015em; }
+.rf-app .rf-disc__section-title { font-family: var(--rf-font-sans), sans-serif; font-weight: 650; font-size: clamp(1.1rem, 1.8vw, 1.3rem); letter-spacing: -0.012em; }
+.rf-app .rf-disc__card { border-radius: 12px; background: var(--rf-surface-1); border-color: var(--rf-border); }
+.rf-app .rf-disc__card:hover,
+.rf-app .rf-disc__card:focus-within { border-color: var(--rf-border-strong); background: rgba(53, 102, 238, 0.07); }
+.rf-app .rf-disc__mode [aria-current="page"] { border-color: var(--rf-accent-text); background: var(--rf-accent-soft); }
+.rf-app .rf-disc__mode a:focus-visible { border-color: var(--rf-accent-text); }
+.rf-app .rf-disc__field select option { background: #0d1528; }
+.rf-app .rf-disc__badge--review { color: #f0c36d; }
+.rf-app a.rf-disc__pager-link:focus-visible { background: rgba(53, 102, 238, 0.2); }
+.rf-app .rf-disc__state--error { border-color: rgba(229, 100, 90, 0.34); border-left: 3px solid var(--rf-danger); background: rgba(229, 100, 90, 0.08); }
+.rf-app .rf-disc__reco { background: rgba(53, 102, 238, 0.08); }
+.rf-app .rf-disc__primary-link:hover,
+.rf-app .rf-disc__primary-link:focus-visible { color: var(--rf-accent-text); }
+.rf-app .rf-disc__panel { border-radius: 12px; }
+
+.rf-app .rf-founder-email__action,
+.rf-app .rf-founder-email__links button,
+.rf-app .rf-founder-email__links a { border-color: var(--rf-border); border-radius: var(--rf-radius-sm); background: var(--rf-surface-2); transition: background-color var(--rf-dur-base) ease, border-color var(--rf-dur-base) ease; }
+.rf-app .rf-founder-email__action:hover:not(:disabled),
+.rf-app .rf-founder-email__links button:hover,
+.rf-app .rf-founder-email__links a:hover { border-color: rgba(143, 176, 255, 0.55); background: var(--rf-surface-3); }
+.rf-app .rf-founder-email__links a:focus-visible { outline-color: #8fb0ff; }
+.rf-app .rf-founder-email__error { color: #ffb4ad; }
+
+/* ---------- 6. email studio ----------------------------------------------- */
+.rf-app .rf-email { --email-line: rgba(160, 180, 220, 0.16); --email-soft: rgba(190, 203, 228, 0.66); }
+.rf-app .rf-email__eyebrow,
+.rf-app .rf-email__kicker { color: var(--rf-accent-text); }
+.rf-app .rf-email__button,
+.rf-app .rf-email__delete,
+.rf-app .rf-email__drawer-close { border-radius: var(--rf-radius-sm); background: var(--rf-surface-1); transition: background-color var(--rf-dur-base) ease, border-color var(--rf-dur-base) ease, color var(--rf-dur-base) ease, transform var(--rf-dur-fast) var(--rf-ease); }
+.rf-app .rf-email__button:hover:not(:disabled),
+.rf-app .rf-email__delete:hover:not(:disabled) { border-color: var(--rf-border-strong); background: var(--rf-surface-3); }
+.rf-app .rf-email__button:active:not(:disabled) { transform: scale(0.985); }
+.rf-app .rf-email__button--primary { border-color: var(--rf-accent); background: var(--rf-accent); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.rf-app .rf-email__button--primary:hover:not(:disabled) { border-color: var(--rf-accent-hover); background: var(--rf-accent-hover); color: #fff; }
+.rf-app .rf-email__delete:hover:not(:disabled) { border-color: rgba(229, 100, 90, 0.6); background: rgba(229, 100, 90, 0.12); color: #ffb4ad; }
+.rf-app .rf-email__notice,
+.rf-app .rf-email__generated-note { border-left-color: var(--rf-accent-text); background: rgba(53, 102, 238, 0.1); color: #c9d6f5; }
+.rf-app .rf-email__saved i { background: var(--rf-success); }
+.rf-app .rf-email__saved.is-dirty i { background: var(--rf-warning); }
+.rf-app .rf-email__actions { border-radius: 10px; background: rgba(10, 16, 32, 0.96); }
+.rf-app .rf-email__view-toggle { border-radius: var(--rf-radius-sm); }
+.rf-app .rf-email__view-toggle button { border-radius: 6px; }
+.rf-app .rf-email__view-toggle button[aria-pressed="true"] { background: var(--rf-accent-soft); color: #fff; }
+.rf-app .rf-email__draft:hover,
+.rf-app .rf-email__draft.is-active { border-left-color: var(--rf-accent-text); background: rgba(53, 102, 238, 0.08); }
+.rf-app .rf-email__checklist input { accent-color: var(--rf-accent); }
+
+/* ---------- 7. outreach tracker ------------------------------------------- */
+.rf-app .rf-outreach { --outreach-line: rgba(160, 180, 220, 0.16); --outreach-panel: rgba(13, 21, 40, 0.72); --outreach-muted: rgba(190, 203, 228, 0.66); color: var(--rf-text-1); }
+.rf-app .rf-outreach__eyebrow,
+.rf-app .rf-settings__eyebrow { color: var(--rf-accent-text); }
+.rf-app .rf-outreach__header h1,
+.rf-app .rf-settings > header h1 { font-family: var(--rf-font-serif), Georgia, serif; font-weight: 400; font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -0.022em; }
+.rf-app .rf-outreach__stat { border-radius: 12px; background: linear-gradient(145deg, rgba(53, 102, 238, 0.1), var(--outreach-panel)); font-variant-numeric: tabular-nums; }
+.rf-app .rf-outreach__list input:focus,
+.rf-app .rf-outreach__filters select:focus,
+.rf-app .rf-outreach__update select:focus,
+.rf-app .rf-outreach__update input:focus,
+.rf-app .rf-outreach__notes textarea:focus { border-color: #6f97ff; box-shadow: 0 0 0 3px rgba(53, 102, 238, 0.25); }
+.rf-app .rf-outreach__record:hover,
+.rf-app .rf-outreach__record.is-active { border-color: var(--rf-border-strong); background: rgba(53, 102, 238, 0.1); }
+.rf-app .rf-outreach__badge--follow_up { border-color: rgba(229, 166, 58, 0.42); color: #f0c36d; }
+.rf-app .rf-outreach__notes textarea { background: #0d1528; color: var(--rf-text-1); }
+.rf-app .rf-outreach__notes li p,
+.rf-app .rf-outreach__timeline li strong,
+.rf-app .rf-outreach__empty h3,
+.rf-app .rf-outreach__detail-empty h2 { color: var(--rf-text-1); }
+.rf-app .rf-outreach__empty > span,
+.rf-app .rf-outreach__detail-empty > span { color: var(--rf-accent-text); }
+.rf-app .rf-outreach__error { border-color: rgba(229, 100, 90, 0.3); color: #ffb4ad; }
+.rf-app .rf-outreach__primary { border-color: rgba(143, 176, 255, 0.4); border-radius: var(--rf-radius-md); background: var(--rf-accent); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); transition: background-color var(--rf-dur-base) ease, transform var(--rf-dur-fast) var(--rf-ease); }
+.rf-app .rf-outreach__primary:hover { filter: none; background: var(--rf-accent-hover); transform: translateY(-1px); }
+.rf-app .rf-outreach__primary:active { background: var(--rf-accent-pressed); transform: scale(0.985); }
+
+/* ---------- 8. settings ---------------------------------------------------- */
+.rf-app .rf-settings { color: var(--rf-text-1); }
+.rf-app .rf-settings > header p:last-child,
+.rf-app .rf-settings section p { color: var(--rf-muted); }
+.rf-app .rf-settings section { border-color: var(--rf-border); border-radius: 12px; background: var(--rf-surface-1); }
+.rf-app .rf-settings section strong { color: var(--rf-text-1); }
+.rf-app .rf-settings section a,
+.rf-app .rf-settings section button { border-color: var(--rf-border); border-radius: var(--rf-radius-sm); background: var(--rf-surface-2); color: var(--rf-text-1); transition: background-color var(--rf-dur-base) ease, border-color var(--rf-dur-base) ease; }
+.rf-app .rf-settings section a:hover,
+.rf-app .rf-settings section button:hover { border-color: rgba(143, 176, 255, 0.5); background: var(--rf-surface-3); }
+.rf-app .rf-settings section [role="alert"] { color: #ffb4ad; }
+
+/* ---------- 9. onboarding -------------------------------------------------- */
+.rf-ob .rf-auth__royal { background: radial-gradient(70% 55% at 50% -8%, rgba(30, 58, 130, 0.6) 0%, rgba(19, 34, 74, 0.35) 45%, transparent 75%), radial-gradient(30% 36% at 12% 22%, rgba(53, 102, 238, 0.1), transparent 72%); }
+.rf-ob .rf-auth__horizon { background: radial-gradient(70% 70% at 50% 100%, rgba(53, 102, 238, 0.26), rgba(53, 102, 238, 0.06) 48%, transparent 72%); }
+.rf-ob .rf-auth__fade { background: linear-gradient(180deg, transparent 55%, rgba(10, 16, 32, 0.4) 100%); }
+.rf-ob .rf-grain { opacity: 0.03; }
+.rf-ob .rf-auth__bar .rf-logo { color: var(--rf-text-1); }
+.rf-ob .rf-eyebrow span { background: linear-gradient(90deg, transparent, #6f97ff); }
+
+.rf-ob .rf-ob__headline { font-size: clamp(1.9rem, 2.8vw, 2.5rem); letter-spacing: -0.022em; line-height: 1.08; }
+.rf-ob .rf-ob__accent { color: var(--rf-accent-text); }
+.rf-ob .rf-ob__title { font-size: clamp(1.7rem, 3.2vw, 2.25rem); letter-spacing: -0.022em; line-height: 1.08; }
+.rf-ob .rf-ob__kicker { color: var(--rf-accent-text); letter-spacing: 0.14em; }
+.rf-ob .rf-ob__panel { border-color: var(--rf-border); border-radius: var(--rf-radius-lg); background: linear-gradient(180deg, rgba(16, 26, 50, 0.82), rgba(13, 21, 40, 0.78)); box-shadow: 0 1px 2px rgba(3, 7, 18, 0.5), 0 32px 64px -40px rgba(3, 7, 18, 0.9); }
+.rf-ob .rf-ob__panel::before { background: linear-gradient(90deg, transparent, #6f97ff, transparent); opacity: 0.6; }
+
+.rf-ob .rf-ob__step button { border-top-color: rgba(160, 180, 220, 0.2); }
+.rf-ob .rf-ob__step.is-complete button { border-top-color: var(--rf-success); }
+.rf-ob .rf-ob__step.is-current button { border-top-color: #6f97ff; }
+.rf-ob .rf-ob__num { box-shadow: inset 0 0 0 1px var(--rf-border-strong); font-family: var(--rf-font-sans), sans-serif; font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rf-ob .rf-ob__step.is-current .rf-ob__num { box-shadow: inset 0 0 0 1.5px #6f97ff; color: #8fb0ff; }
+.rf-ob .rf-ob__step.is-complete .rf-ob__num { background: var(--b-emerald); box-shadow: none; color: #fff; }
+
+.rf-ob .rf-field__label { color: var(--rf-text-1); }
+.rf-ob .rf-field__input::placeholder { color: rgba(180, 191, 212, 0.45); }
+.rf-ob .rf-field__control:hover { border-color: rgba(160, 180, 220, 0.5); }
+.rf-ob .rf-check__box { border-color: rgba(160, 180, 220, 0.5); border-radius: 4px; }
+.rf-ob .rf-ob__select option { background: #0d1528; }
+
+.rf-ob .rf-ob__chip { background: var(--rf-surface-2); box-shadow: inset 0 0 0 1px var(--rf-border); }
+.rf-ob .rf-ob__chip:hover { box-shadow: inset 0 0 0 1px rgba(143, 176, 255, 0.6); }
+.rf-ob .rf-ob__chip[aria-pressed="true"] { background: rgba(53, 102, 238, 0.2); box-shadow: inset 0 0 0 1.5px #8fb0ff; }
+.rf-ob .rf-ob__chip--ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--rf-border); }
+.rf-ob .rf-ob__tag { background: rgba(53, 102, 238, 0.18); box-shadow: inset 0 0 0 1px rgba(143, 176, 255, 0.45); }
+.rf-ob .rf-ob__tag button:hover { background: rgba(229, 100, 90, 0.22); }
+
+.rf-ob .rf-ob__zone { border-color: rgba(160, 180, 220, 0.34); border-radius: var(--rf-radius-lg); background: var(--rf-surface-1); }
+.rf-ob .rf-ob__zone:hover { border-color: rgba(143, 176, 255, 0.7); background: rgba(53, 102, 238, 0.05); }
+.rf-ob .rf-ob__zone.is-dragging { border-color: #8fb0ff; background: rgba(53, 102, 238, 0.12); box-shadow: 0 0 0 6px rgba(53, 102, 238, 0.12); }
+.rf-ob .rf-ob__zone.has-error { border-color: var(--rf-danger); }
+.rf-ob .rf-ob__drop-icon { color: #8fb0ff; }
+.rf-ob .rf-ob__drop-title { font-family: var(--rf-font-sans), sans-serif; font-weight: 650; font-size: clamp(1.15rem, 2.2vw, 1.4rem); letter-spacing: -0.015em; }
+.rf-ob .rf-ob__zone:hover .rf-ob__browse { color: #fff; background: var(--rf-surface-3); box-shadow: inset 0 0 0 1px var(--rf-border-strong); }
+.rf-ob .rf-ob__badge { border-radius: 10px; background: rgba(53, 102, 238, 0.2); box-shadow: inset 0 0 0 1px rgba(143, 176, 255, 0.3); color: #cfdcff; }
+.rf-ob .rf-ob__badge--docx { background: var(--rf-accent); color: #fff; }
+.rf-ob .rf-ob__status { color: var(--rf-success); }
+.rf-ob .rf-ob__suggestions,
+.rf-ob .rf-ob__review-block { border-radius: var(--rf-radius-lg); background: var(--rf-surface-1); border-color: var(--rf-border); }
+.rf-ob .rf-ob__suggestions h3,
+.rf-ob .rf-ob__review-block h3 { font-family: var(--rf-font-sans), sans-serif; font-weight: 650; font-size: 1.15rem; letter-spacing: -0.012em; }
+.rf-ob .rf-ob__suggestion input,
+.rf-ob .rf-ob__suggestion textarea { border-radius: var(--rf-radius-sm); background: rgba(7, 12, 24, 0.6); }
+.rf-ob .rf-ob__suggestion.has-error input,
+.rf-ob .rf-ob__suggestion.has-error textarea { border-color: var(--rf-danger); }
+.rf-ob .rf-ob__pills li { background: var(--rf-surface-2); box-shadow: inset 0 0 0 1px var(--rf-border); }
+.rf-ob .rf-ob__seal { background: var(--b-emerald); box-shadow: 0 0 0 8px rgba(18, 163, 127, 0.2); }
+
+/* ---------- 10. cursor -----------------------------------------------------
+   A small, clean macOS-style arrow and pointing hand, delivered as real CSS
+   cursors: no overlay, no trail, no lag, nothing hidden. Text fields keep the
+   native I-beam, disabled controls keep not-allowed, and touch devices are not
+   affected (fine pointers only).                                              */
+@media (hover: hover) and (pointer: fine) {
+  :is(.rf-app, .rf-ob) {
+    cursor:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='24' viewBox='0 0 20 24'><path d='M4 2.5v16.2l4.1-3.9 2.7 6 2.6-1.2-2.7-5.9h5.6z' fill='black' stroke='white' stroke-width='1.4' stroke-linejoin='round'/></svg>")
+        4 3,
+      auto;
+  }
+
+  :is(.rf-app, .rf-ob) :is(a[href], button:not(:disabled), summary, select:not(:disabled), label[for], [role="button"]:not([aria-disabled="true"]), [role="link"], [role="tab"], [role="menuitem"], [role="switch"], [role="checkbox"], [role="radio"], input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="file"]):not(:disabled)) {
+    cursor:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='24' viewBox='0 0 22 24'><path d='M9 2.5c1 0 1.7.7 1.7 1.7v5.4l.3-.1c1-.4 1.9 0 2.1.9 1-.3 1.9.1 2.1 1.1.9-.2 1.6.3 1.8 1.2l.4 3.3c.2 2.4-.7 4.4-2.4 5.6H10c-1.3-1-2.3-2.4-3.1-4l-1.6-3.1c-.4-.9.5-1.8 1.5-1.4l1.5.8V4.2C8.3 3.2 8.1 2.5 9 2.5z' fill='black' stroke='white' stroke-width='1.3' stroke-linejoin='round'/></svg>")
+        9 3,
+      pointer;
+  }
+
+  :is(.rf-app, .rf-ob) :is(input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"]), textarea, [contenteditable]:not([contenteditable="false"])) {
+    cursor: text;
+  }
+
+  :is(.rf-app, .rf-ob) :is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
+}
+
+/* ---------- 11. scrollbars + motion ---------------------------------------- */
+:is(.rf-app, .rf-ob) * { scrollbar-width: thin; scrollbar-color: rgba(160, 180, 220, 0.28) transparent; }
+
+@keyframes rf-theme-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.rf-app, .rf-ob) *,
+  :is(.rf-app, .rf-ob) *::before,
+  :is(.rf-app, .rf-ob) *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

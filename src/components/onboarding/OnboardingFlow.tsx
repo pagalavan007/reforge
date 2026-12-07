@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { AUTH_ROUTES } from "@/components/auth/auth-routes";
 import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ForgeButton } from "@/components/landing/ForgeButton";
 import { createClient } from "@/lib/supabase/client";
 import { PreferencesStep } from "./PreferencesStep";
+import { ProfilePreview } from "./ProfilePreview";
 import { ProfileStep } from "./ProfileStep";
 import { ResumeStep, type ResumeSelection } from "./ResumeStep";
 import type { PendingReviewState } from "./ResumeSuggestionsReview";
@@ -19,6 +20,7 @@ import {
   type ResumeFile,
   type StepId,
 } from "./onboarding-data";
+import { computeCompleteness } from "./profile-completeness";
 import {
   completeOnboarding,
   describeStorageError,
@@ -133,6 +135,8 @@ export function OnboardingFlow({ userId, saved, extendedColumnsMissing = false, 
   const step = STEPS[index] ?? STEPS[0];
   const resumeMeta = resume?.meta ?? null;
   const ctx = useMemo(() => ({ resume: resumeMeta, data, years }), [resumeMeta, data, years]);
+  /** Display-only: feeds the preview card and the review summary. It never blocks saving. */
+  const completeness = useMemo(() => computeCompleteness(data, resumeMeta), [data, resumeMeta]);
 
   const resumeError = validateResume(resumeMeta);
   const profileErrors = useMemo(() => validateProfile(data.profile, years), [data.profile, years]);
@@ -388,7 +392,7 @@ export function OnboardingFlow({ userId, saved, extendedColumnsMissing = false, 
           <p className="rf-ob__count">
             Step {done ? STEPS.length : index + 1} of {STEPS.length}
           </p>
-          <ol className="rf-ob__steps">
+          <ol className="rf-ob__steps" style={{ "--rf-fill": done ? 1 : index / (STEPS.length - 1) } as CSSProperties}>
             {STEPS.map((s, i) => {
               const complete = isComplete(i);
               const current = i === index && !done;
@@ -405,8 +409,13 @@ export function OnboardingFlow({ userId, saved, extendedColumnsMissing = false, 
                       )}
                     </span>
                     <span className="rf-ob__step-label">
-                      {s.label}
-                      {complete && <span className="rf-ob__sr"> (complete)</span>}
+                      <span className="rf-ob__step-name">
+                        {s.label}
+                        {complete && <span className="rf-ob__sr"> (complete)</span>}
+                      </span>
+                      <span className="rf-ob__step-note" aria-hidden="true">
+                        {complete ? "Done" : current ? "In progress" : "Up next"}
+                      </span>
                     </span>
                   </button>
                 </li>
@@ -414,6 +423,8 @@ export function OnboardingFlow({ userId, saved, extendedColumnsMissing = false, 
             })}
           </ol>
         </nav>
+
+        <ProfilePreview data={data} completeness={completeness} />
       </aside>
 
       {done ? (
@@ -429,6 +440,16 @@ export function OnboardingFlow({ userId, saved, extendedColumnsMissing = false, 
           <p className="rf-ob__blurb" role="status">
             {mode === "manage" ? "Your profile, career preferences and resume are saved." : "Your profile, career preferences and resume are saved to your account. Your dashboard is next."}
           </p>
+          <ul className="rf-ob__saved">
+            {["Resume on file", "Professional profile", "Career preferences"].map((item) => (
+              <li key={item}>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                  <path d="m3.5 8.5 3 3 6-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
           <div className="rf-ob__nav">
             <button type="button" className="rf-btn rf-btn--secondary rf-btn--lg rf-ob__back" onClick={() => move(STEPS.length - 1)}>
               <span className="rf-btn__label">Back to review</span>
@@ -516,7 +537,7 @@ export function OnboardingFlow({ userId, saved, extendedColumnsMissing = false, 
                 />
               )}
               {step.id === "review" && (
-                <ReviewStep resume={resumeMeta} resumeStored={resume !== null && resume.file === null} data={data} onEdit={(i) => move(i)} />
+                <ReviewStep resume={resumeMeta} resumeStored={resume !== null && resume.file === null} data={data} completeness={completeness} onEdit={(i) => move(i)} />
               )}
             </fieldset>
 
@@ -549,6 +570,7 @@ export function OnboardingFlow({ userId, saved, extendedColumnsMissing = false, 
               ) : (
                 <span />
               )}
+              <p className="rf-ob__nav-hint">{isReview ? "You can edit any section before finishing." : "Your answers are saved when you continue."}</p>
               <SubmitButton
                 label={isReview ? (mode === "manage" ? "Save profile" : "Finish setup") : "Continue"}
                 busyLabel="Saving…"
