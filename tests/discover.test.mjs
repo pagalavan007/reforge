@@ -186,6 +186,7 @@ test("buildPrefixTsQuery cannot be used to inject tsquery syntax and returns nul
   assert.ok(/^[\p{L}\p{N}:* &]+$/u.test(q), q);
   assert.equal(buildPrefixTsQuery("a a A"), "a:*", "duplicate words collapse");
   assert.equal(buildPrefixTsQuery(Array.from({ length: 20 }, (_, i) => `w${i}`).join(" ")).split(" & ").length, 8, "at most 8 terms");
+  assert.equal(buildPrefixTsQuery(Array.from({ length: 32 }, (_, i) => `profile${i}`), "or", 32).split(" | ").length, 32, "profile ranking can search all 32 profile terms");
   assert.equal(buildPrefixTsQuery("x".repeat(200)).length, 40 + 2, "each term is capped at 40 characters");
 });
 

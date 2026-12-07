@@ -111,7 +111,8 @@ export async function POST(request: Request) {
 
   let scanMetrics = { sitesChecked: 0, pagesAttempted: 0, pagesChecked: 0 };
   try {
-    const scan = await discoverOfficialEmails({ startups: founder.startups.slice(0, 3), founderName: founder.full_name });
+    const eligibleStartups = founder.startups.filter((startup) => startup.verification_status === "verified" && typeof startup.website_url === "string").slice(0, 3);
+    const scan = await discoverOfficialEmails({ startups: eligibleStartups, founderName: founder.full_name });
     scanMetrics = { sitesChecked: scan.sitesChecked, pagesAttempted: scan.pagesAttempted, pagesChecked: scan.pagesChecked };
     const safeResults = scan.results.map(sanitizeDiscoveryResult).filter((item): item is NonNullable<typeof item> => Boolean(item && isValidEmailSyntax(item.email))).slice(0, 20);
     if (safeResults.length) {

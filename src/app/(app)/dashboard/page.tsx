@@ -17,6 +17,9 @@ import {
   type SectionState,
 } from "@/components/dashboard";
 import { createClient } from "@/lib/supabase/server";
+import { DashboardSection } from "@/components/dashboard/DashboardSection";
+import { DiscoverResults } from "@/components/founders/DiscoverResults";
+import { parseDiscoverParams } from "@/components/founders/discover-params.mjs";
 
 export const metadata: Metadata = {
   title: "Dashboard — ReachForge",
@@ -62,6 +65,9 @@ async function DashboardContent() {
     <div className="rf-dash">
       <WelcomeHeader firstName={firstName} />
       <OverviewCards state={dashboard.stats} />
+      <DashboardSection index="02" id="recommendations" title="Recommended founders" link={{ href: "/discover", label: "Explore directory" }}>
+        <DiscoverResults params={parseDiscoverParams({})} />
+      </DashboardSection>
       <div className="rf-dash__split">
         <ProfileCompletion state={profileState} />
         <RecentOutreach state={dashboard.recent} />

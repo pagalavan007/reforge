@@ -31,7 +31,7 @@ export async function loadTrackerStats() {
     return query;
   };
   try {
-    const results = await Promise.all([count(), count("draft"), count(undefined, false, true), count("replied"), count("follow_up", true)]);
+    const results = await Promise.all([count(), count("draft"), count(undefined, false, true), count("replied"), count(undefined, true)]);
     if (results.some((result) => result.error || typeof result.count !== "number" || result.count < 0)) {
       return { ok: false as const, kind: "error" };
     }

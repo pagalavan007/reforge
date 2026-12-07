@@ -434,9 +434,9 @@ export async function listFounders(supabase, filters = {}) {
 const FOUNDER_CARD_COLUMNS =
   "startup_id, founder_id, role, link_source_urls, link_verification_status, link_last_verified_at, founder_slug, full_name, founder_linkedin_url, founder_other_profile_urls, founder_city, founder_state, founder_country, founder_source_urls, founder_verification_status, founder_last_verified_at, startup_slug, startup_name, startup_description, startup_website_url, startup_linkedin_url, industry, sub_industry, startup_city, startup_state, founded_year, stage, startup_source_urls, startup_verification_status, startup_last_verified_at";
 
-// Profile matching submits a broad OR query (up to 32 profile-derived terms) so candidates aren't silently
-// discarded by the earlier eight-term ceiling. The caller still pages results and applies an explicit cap.
-const MAX_SEARCH_TERMS = 32;
+const MAX_SEARCH_TERMS = 8;
+// Profile matching needs a broader OR query than interactive search to avoid the old eight-keyword truncation.
+const MAX_PROFILE_SEARCH_TERMS = 32;
 const MAX_SEARCH_TERM_LENGTH = 40;
 
 /**
@@ -444,10 +444,11 @@ const MAX_SEARCH_TERM_LENGTH = 40;
  * Only letters and digits survive, so no tsquery operator or quote can be injected, and every word matches
  * as a prefix (typing "razor" finds Razorpay). Words are AND-ed. Returns null when nothing searchable is left.
  */
-export function buildPrefixTsQuery(search, operator = "and") {
+export function buildPrefixTsQuery(search, operator = "and", maxTerms = MAX_SEARCH_TERMS) {
   const values = Array.isArray(search) ? search : [search];
   const words = values.filter((value) => typeof value === "string").flatMap((value) => value.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
-  const terms = [...new Set(words.map((w) => w.slice(0, MAX_SEARCH_TERM_LENGTH)))].slice(0, MAX_SEARCH_TERMS);
+  const cap = Number.isInteger(maxTerms) ? Math.max(1, Math.min(MAX_PROFILE_SEARCH_TERMS, maxTerms)) : MAX_SEARCH_TERMS;
+  const terms = [...new Set(words.map((w) => w.slice(0, MAX_SEARCH_TERM_LENGTH)))].slice(0, cap);
   return terms.length ? terms.map((t) => `${t}:*`).join(operator === "or" ? " | " : " & ") : null;
 }
 
@@ -480,7 +481,7 @@ export async function listFounderCards(supabase, filters = {}) {
 
     const rawSearch = cleanSearch(filters.search);
     const searchAny = Array.isArray(filters.searchAny) ? filters.searchAny : [];
-    const tsQuery = rawSearch ? buildPrefixTsQuery(rawSearch) : searchAny.length ? buildPrefixTsQuery(searchAny, "or") : null;
+    const tsQuery = rawSearch ? buildPrefixTsQuery(rawSearch) : searchAny.length ? buildPrefixTsQuery(searchAny, "or", MAX_PROFILE_SEARCH_TERMS) : null;
     // Something was typed but nothing in it is searchable (for example "!!!"): nothing can match.
     if ((rawSearch || searchAny.length) && !tsQuery) return { ok: true, data: { items: [], total: 0, teammates: {}, teammatesLoaded: true } };
 

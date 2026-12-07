@@ -127,6 +127,22 @@ test("discovery scans multiple verified startups and configurable prioritized pa
   assert.equal(result.results[0].sourceUrl, "https://www.one.example/contact");
   assert.ok(visited.every((request) => request.rootDomain === "one.example" || request.rootDomain === "two.example"));
   assert.equal(discoveryLimits.maxPagesPerStartup, 8);
+  assert.equal(discoveryLimits.maxScanMs, 22_000);
+});
+
+test("discovery stops at its total scan budget and reports incomplete coverage", async () => {
+  let now = 0;
+  const result = await discoverOfficialEmails({
+    startups: [{ name: "Slow", verification_status: "verified", website_url: "https://slow.example" }],
+    founderName: "Ananya Sharma",
+    maxScanMs: 3_000,
+    now: () => now,
+    fetchPage: async (url) => { now += 3_100; return url.endsWith("robots.txt") ? "User-agent: *\\nAllow: /" : ""; },
+    resolveMx: async () => [],
+  });
+  assert.equal(result.pagesAttempted, 0);
+  assert.equal(result.timeBudgetExhausted, true);
+  assert.match(result.warnings.join(" "), /time budget/i);
 });
 
 test("discovery gracefully records unavailable sites and DNS failures", async () => {

@@ -15,6 +15,7 @@ const profile = {
 };
 const founder = {
   founderName: "Riya Shah", role: "Co-founder", startupName: "ClearPay", industry: "Fintech · Payments",
+  bio: "Riya built products for small businesses before co-founding ClearPay.",
   description: "Payment tools for small retailers", verifiedFounder: true, verifiedStartup: true, verifiedLink: true,
   matchingSkills: ["JavaScript"], matchingInterests: ["Fintech"], matchingProjects: ["payment dashboard"],
   achievement: "invented a new payment protocol",
@@ -56,20 +57,22 @@ test("generated claims use only approved profile facts and verified founder/star
   assert.match(result.body, /Aarav Mehta/);
   assert.match(result.body, /ClearPay/);
   assert.match(result.body, /Fintech · Payments/);
+  assert.match(result.body, /Riya built products for small businesses before co-founding ClearPay/);
   assert.match(result.body, /JavaScript/);
   assert.match(result.body, /Built a payment dashboard for neighborhood shops/);
   assert.doesNotMatch(result.body, /shared connection|previously spoke|invented a new payment protocol|private@example|555-1234/i);
   assert.ok(result.evidence.some((item) => item.source === "profile" && item.value === "JavaScript"));
   assert.ok(result.evidence.some((item) => item.source === "directory" && item.value === "Fintech · Payments"));
+  assert.ok(result.evidence.some((item) => item.label === "Founder background" && item.value === founder.bio));
 });
 
 test("unverified founder, startup, and relationship fields are never included in generated text", () => {
   const result = generateEmail({ purpose: "job" }, profile, {
-    founderName: "Unverified Person", startupName: "Unverified Co", industry: "Secret Industry", description: "Secret description",
+    founderName: "Unverified Person", bio: "Secret biography", startupName: "Unverified Co", industry: "Secret Industry", description: "Secret description",
     verifiedFounder: false, verifiedStartup: true, verifiedLink: false,
     matchingSkills: ["JavaScript"], matchingInterests: ["Secret Industry"],
   });
-  assert.doesNotMatch(result.body, /Unverified Person|Unverified Co|Secret Industry|Secret description/);
+  assert.doesNotMatch(result.body, /Unverified Person|Secret biography|Unverified Co|Secret Industry|Secret description/);
   assert.ok(result.warnings.some((warning) => warning.includes("founder link")));
 });
 
@@ -119,6 +122,29 @@ test("API route authenticates and reloads profile and directory context server-s
   assert.match(route, /auth\.getClaims\(\)/);
   assert.match(route, /loadProfile\(supabase, userId\)/);
   assert.match(route, /getDirectoryFounder\(checked\.input\.founderSlug\)/);
+  assert.match(route, /bio: founderVerified \? founder\.bio : ""/);
   assert.match(route, /verification_status === "verified"/);
   assert.doesNotMatch(route, /service.role.key|console\.(log|error)|fetch\(/i);
+});
+
+test("founder-linked Email Studio entry auto-applies the generated body and chooses a saved public address", () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const studio = readFileSync(`${root}/src/components/email-studio/EmailStudio.tsx`, "utf8");
+  const page = readFileSync(`${root}/src/app/(app)/email-studio/page.tsx`, "utf8");
+  assert.match(studio, /void generate\("generate", true\)/);
+  assert.match(studio, /autoApply && operation === "generate" && result\.body/);
+  assert.match(studio, /result\.subjectLines\?\.\[0\]/);
+  assert.match(page, /initialRecipientEmail = discoveredContacts\[0\]\?\.email \?\? ""/);
+  assert.match(page, /\.eq\("user_id", userId\)[\s\S]*?\.eq\("founder_id", initialContext\.founderId\)/);
+});
+
+test("discovered-contact API authenticates, scopes by owner and founder, and returns only public evidence", () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const route = readFileSync(`${root}/src/app/api/email-studio/contacts/route.ts`, "utf8");
+  assert.match(route, /auth\.getClaims\(\)/);
+  assert.match(route, /if \(!userId\)[\s\S]*?401/);
+  assert.match(route, /\.eq\("user_id", userId\)[\s\S]*?\.eq\("founder_id", founderId\)[\s\S]*?\.eq\("status", "DISCOVERED"\)/);
+  assert.match(route, /safeHttpUrl\(row\.source_url\)/);
+  assert.match(route, /Cache-Control.*no-store/);
+  assert.doesNotMatch(route, /service.role.key|console\.(log|error)|phone|resume/i);
 });

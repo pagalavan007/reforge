@@ -137,7 +137,7 @@ async function resolveMxWithTimeout(domain) {
 }
 
 /** Scans only the verified startup's own HTTPS site. It does not visit LinkedIn/social/login sources. */
-export async function discoverOfficialEmails({ startups, founderName, paths = DEFAULT_PAGE_PATHS, maxPagesPerStartup = MAX_PAGES_PER_STARTUP, fetchPage = getOfficialPage, resolveMx = resolveMxWithTimeout }) {
+export async function discoverOfficialEmails({ startups, founderName, paths = DEFAULT_PAGE_PATHS, maxPagesPerStartup = MAX_PAGES_PER_STARTUP, maxScanMs = 22_000, now = Date.now, fetchPage = getOfficialPage, resolveMx = resolveMxWithTimeout }) {
   const warnings = [];
   const results = new Map();
   let pagesChecked = 0;
@@ -148,7 +148,11 @@ export async function discoverOfficialEmails({ startups, founderName, paths = DE
   const pagePaths = [...new Set(requestedPaths.filter((path) => typeof path === "string" && path.startsWith("/") && !path.startsWith("//") && !path.includes("\\") && !path.includes("..")))].slice(0, Math.min(MAX_PAGES_PER_STARTUP, Math.max(1, Number(maxPagesPerStartup) || MAX_PAGES_PER_STARTUP)));
   const verifiedStartups = (Array.isArray(startups) ? startups : []).filter((startup) => startup?.verification_status === "verified" && secureWebsiteUrl(startup.website_url));
   const mxCache = new Map();
+  const startedAt = now();
+  const withinBudget = () => now() - startedAt < Math.max(1_000, Math.min(22_000, Number(maxScanMs) || 22_000));
+  let timeBudgetExhausted = false;
   for (const startup of verifiedStartups) {
+    if (!withinBudget()) { timeBudgetExhausted = true; break; }
     const site = secureWebsiteUrl(startup.website_url);
     if (!site) continue;
     sitesAttempted++;
@@ -162,6 +166,7 @@ export async function discoverOfficialEmails({ startups, founderName, paths = DE
     }
     if (!pagePaths.some((path) => robotsAllows(robots, path))) warnings.push(`${startup.name}: robots.txt disallows the supported public contact paths.`);
     for (const path of pagePaths) {
+      if (!withinBudget()) { timeBudgetExhausted = true; break; }
       if (!robotsAllows(robots, path)) continue;
       pagesAttempted++;
       let html;
@@ -198,8 +203,10 @@ export async function discoverOfficialEmails({ startups, founderName, paths = DE
         });
       }
     }
+    if (timeBudgetExhausted) break;
   }
-  return { results: [...results.values()], warnings, pagesChecked, pagesAttempted, sitesChecked, sitesAttempted };
+  if (timeBudgetExhausted) warnings.push("The scan reached its total time budget; some eligible pages may not have been checked.");
+  return { results: [...results.values()], warnings, pagesChecked, pagesAttempted, sitesChecked, sitesAttempted, timeBudgetExhausted };
 }
 
-export const discoveryLimits = Object.freeze({ maxResponseBytes: MAX_RESPONSE_BYTES, requestTimeoutMs: REQUEST_TIMEOUT_MS, maxRedirects: MAX_REDIRECTS, maxPagesPerStartup: MAX_PAGES_PER_STARTUP, defaultPagePaths: DEFAULT_PAGE_PATHS });
+export const discoveryLimits = Object.freeze({ maxResponseBytes: MAX_RESPONSE_BYTES, requestTimeoutMs: REQUEST_TIMEOUT_MS, maxRedirects: MAX_REDIRECTS, maxPagesPerStartup: MAX_PAGES_PER_STARTUP, maxScanMs: 22_000, defaultPagePaths: DEFAULT_PAGE_PATHS });

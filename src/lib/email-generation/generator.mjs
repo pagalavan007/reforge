@@ -143,6 +143,13 @@ function compose(input, rawProfile, rawContext) {
     ? `I’m ${profile.name}, and I’m reaching out to ${actionFor(params.purpose)}${context.verifiedStartup && context.verifiedLink && context.startupName ? ` at ${context.startupName}` : ""}.`
     : `I’m reaching out to ${actionFor(params.purpose)}${context.verifiedStartup && context.verifiedLink && context.startupName ? ` at ${context.startupName}` : ""}.`;
   const relevance = [], evidence = [];
+  if (context.verifiedFounder && context.bio && context.verifiedLink) {
+    const founderDetail = context.bio.split(/(?<=[.!?])\s+/)[0]?.trim();
+    if (founderDetail && founderDetail.length <= 300) {
+      relevance.push(`I came across your founder profile, which notes: “${founderDetail}”`);
+      evidence.push({ source: "directory", label: "Founder background", value: founderDetail });
+    }
+  }
   if (context.verifiedStartup && context.verifiedLink && context.startupName) {
     if (context.role) { relevance.push(`I noticed you’re listed as ${context.role} at ${context.startupName}.`); evidence.push({ source: "directory", label: "Founder role", value: context.role }); }
     if (context.industry) { relevance.push(`I’m interested in ${context.startupName}’s work in ${context.industry}.`); evidence.push({ source: "directory", label: "Startup industry", value: context.industry }); }

@@ -121,7 +121,7 @@ export async function POST(request: Request) {
   let source = "ReachForge local factual generator";
   if (provider.ok && provider.name === "openai") {
     try {
-      const ai = await generateWithOpenAI(checked.input, minimalProfile, context);
+      const ai = await generateWithOpenAI({ ...checked.input, groundedDraft: generated.body ?? "" }, minimalProfile, context);
       if (checked.input.operation === "subject_lines") {
         const subjectLines = ai.text.split(/\n+/).map((line: string) => line.replace(/^\s*(?:[-*\d.)]+\s*)/, "").trim()).filter(Boolean).slice(0, 3);
         if (!subjectLines.length) throw new Error("provider_invalid_response");

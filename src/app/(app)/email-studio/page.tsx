@@ -105,6 +105,7 @@ async function EmailStudioContent({ searchParams }: { searchParams: Promise<RawP
   if (!requestedEmail && initialContext) {
     const { data: savedContacts } = await supabase.from("founder_email_contacts").select("email,status,verification_status,source_url").eq("user_id", userId).eq("founder_id", initialContext.founderId).eq("status", "DISCOVERED").order("discovered_at", { ascending: false }).limit(20);
     discoveredContacts = (savedContacts ?? []).filter((contact) => typeof contact.email === "string" && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(contact.email)).map((contact) => ({ email: contact.email as string, status: String(contact.status), verificationStatus: String(contact.verification_status), sourceUrl: typeof contact.source_url === "string" ? safeHttpUrl(contact.source_url) : null }));
+    initialRecipientEmail = discoveredContacts[0]?.email ?? "";
   }
 
   const returnCandidate = first(raw.returnTo);

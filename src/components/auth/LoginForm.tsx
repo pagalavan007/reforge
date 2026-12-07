@@ -9,6 +9,7 @@ import { useAuthForm, type Errors } from "./useAuthForm";
 import { validateEmail, validateLoginPassword } from "./validation";
 import { signInWithEmail } from "./auth-client";
 import { AUTH_ROUTES } from "./auth-routes";
+import { postLoginDestination } from "@/app/login/actions";
 
 const ORDER = ["email", "password"] as const;
 type Key = (typeof ORDER)[number];
@@ -30,7 +31,7 @@ export function LoginForm() {
     setNotice(null);
     const result = await signInWithEmail({ email: values.email.trim(), password: values.password, remember });
     if (result.ok) {
-      router.push(AUTH_ROUTES.afterAuth);
+      router.push(await postLoginDestination());
       router.refresh();
       return;
     }

@@ -60,7 +60,7 @@ export function listFounders(
 export function getStartupBySlug(supabase: SupabaseClient, slug: string): Promise<DirectoryResult<DirectoryStartupWithFounders | null>>;
 export function getFounderBySlug(supabase: SupabaseClient, slug: string): Promise<DirectoryResult<DirectoryFounderWithStartups | null>>;
 
-export function buildPrefixTsQuery(search: unknown): string | null;
+export function buildPrefixTsQuery(search: unknown, operator?: "and" | "or", maxTerms?: number): string | null;
 export function listFounderCards(
   supabase: SupabaseClient,
   filters?: DirectoryFounderCardFilters,

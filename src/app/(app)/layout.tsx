@@ -41,12 +41,13 @@ async function AuthenticatedShellGate({ children }: { children: ReactNode }) {
   try {
     const { data: profileRow } = await supabase
       .from("profiles")
-      .select("full_name")
+      .select("full_name,onboarding_completed")
       .eq("id", userId)
       .maybeSingle();
     if (typeof profileRow?.full_name === "string") {
       profileName = profileRow.full_name.replace(/\s+/g, " ").trim();
     }
+    if (profileRow && profileRow.onboarding_completed !== true) redirect("/onboarding");
   } catch {
     /* keep claims fallback if profiles query fails */
   }

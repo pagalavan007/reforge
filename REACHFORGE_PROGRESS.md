@@ -1,32 +1,30 @@
 # ReachForge development progress
 
-Updated 2026-12-07. Counts below describe local files and tests, not live Supabase data.
+Updated 2026-12-08. Local source and unit test results are separate from hosted Supabase state.
 
 ## Master phase checklist
 
-- [~] Phase 1 — Founder Email Discovery: hostname normalization and bounded multi-site scanning implemented; 13 focused tests pass. Live Meesho, PhonePe, and Swiggy checks could not resolve/retrieve `robots.txt` from this workspace.
-- [~] Phase 2 — Indian Startup and Founder Database Expansion: safe generalized JSON-to-migration importer and five sourced startup additions implemented. Broader enrichment of historical IIT Madras records and early-stage coverage remain incomplete; remote migration application is unknown.
-- [ ] Phase 3 — Personalized Founder Matching Engine
-- [ ] Phase 4 — Proactive AI Email Studio
-- [ ] Phase 5 — Discover, Bookmarks and Email Studio Integration
-- [ ] Phase 6 — Outreach Tracker Enhancements
-- [ ] Phase 7 — Dashboard Functionality Enhancements
-- [ ] Phase 8 — Authentication, Onboarding and Profile Improvements
-- [ ] Phase 9 — Documentation and Technical Consistency
-- [ ] Phase 10 — Optional External Integrations (future enhancement)
-- [ ] Phase 11 — Complete Functional Testing and Production Readiness
-- [ ] Phase 12 — UI/UX Development (deferred until Phases 1–11 are complete)
+- [~] Phase 1 — Founder Email Discovery: normalized www/apex handling, bounded multi-site scans, robots.txt and DNS protections, deduplication, classifications, and 13 focused tests. Live Meesho, PhonePe, and Swiggy probes were blocked by unavailable network/DNS access.
+- [~] Phase 2 — Indian Startup and Founder Database Expansion: safe JSON-to-migration importer and cited additive ecosystem batch. Local seed files describe 108 startups, 217 distinct founders, and 231 founder-startup links if all migrations are applied. Remote application/count is not verified.
+- [x] Phase 3 — Personalized Founder Matching: saved preferred locations and migration; configurable transparent evidence scoring; up to 32 OR-search terms; paged/deduplicated candidate retrieval up to a clearly reported 10,000-record safety ceiling; relevance pagination and explanations.
+- [~] Phase 4 — Proactive AI Email Studio: server-only OpenAI Responses API adapter, local provider/fallback with truthful provider labels, automatic founder-specific draft application using verified founder biography, startup context and profile overlaps, saved public recipient prefill, bounded context, 15-second timeout, per-process request throttling, and writing operations. The generated draft remains unsaved until the user saves it. Live AI calls remain unverified until a server API key is configured.
+- [x] Phase 5 — Discover, Bookmarks, Email Discovery and Email Studio: owner-scoped bookmark actions and saved-founder page; asynchronous authenticated founder lookup; user's discovered public addresses with source and domain-status warnings.
+- [x] Phase 6 — Outreach Tracker: status/search/date filters, due-today and overdue lists using browser-local dates, owner-scoped CSV export with formula-injection escaping, and follow-up email navigation.
+- [x] Phase 7 — Dashboard: drafted/sent/reply/follow-up/saved-founder/discovered-address metrics and shared personalized recommendations.
+- [x] Phase 8 — Authentication, Onboarding and Profile: post-login routing and a server-side gate for incomplete onboarding; resume extraction failure and suggestion-limit handling; location preferences persist through profile storage.
+- [x] Phase 9 — Documentation and Technical Consistency: README, data sourcing, matching, cost assumptions, AI/provider, discovery, migration, security and deployment notes reconciled.
+- [ ] Phase 10 — Optional External Integrations: intentionally deferred future work (Gmail/SMTP synchronization and sending remain out of scope).
+- [~] Phase 11 — Functional Testing and Production Readiness: local unit tests, lint and production build pass. Hosted migrations, live RLS/Storage/Auth isolation, provider calls, and deploy checks still require the intended Supabase/Vercel environment.
+- [ ] Phase 12 — UI/UX Development: deferred as requested by the master brief.
 
-## Phase 2 local data batch
+## Local database batch
 
-`20261207232000_directory_ecosystem_expansion.sql` adds Postman, Skyroot Aerospace, Fynd, OfBusiness, and FirstCry: 5 startups, 13 founder records, and 13 founder-startup relationships. Fields without supporting evidence remain NULL. The migration is additive, transactional, deduplicates by existing slug/domain/name/profile guards, and fills only empty metadata on slug conflicts.
-
-The local seed total is now 108 startups, 217 distinct founders, and 231 relationships if every migration is applied. The remote database has not been queried, and this migration has not been applied remotely.
+`20261207232000_directory_ecosystem_expansion.sql` adds Postman, Skyroot Aerospace, Fynd, OfBusiness, and FirstCry: 5 startups, 13 founder records, and 13 relationships. `20261207232100_profile_preferred_locations.sql` adds the profile location array and its bounded validation. The local migration directory contains 15 files. Migration files do not run automatically during `npm run build`; hosted rows appear only after the intended remote project has applied the migrations.
 
 ## Checks completed
 
-- `node --check scripts/generate-directory-migration.mjs` — passed.
-- Generator compatibility checks: existing 97-startup IITM JSON and new 5-startup JSON both generated migrations successfully.
-- `node --test tests/founder-directory-seed.test.mjs tests/directory-core.test.mjs` — 42 passed.
-- `npm run lint -- --no-warn-ignored` — no errors; one existing unused-type warning in `src/components/founders/DiscoverResults.tsx`.
-- Live website scans and remote Supabase/SQL verification remain unavailable from this workspace.
+- `npm test` — 147 passed.
+- `npm run lint -- --no-warn-ignored` — passed, no warnings.
+- `npm run build` — passed; Next.js compilation, TypeScript, and static page generation completed.
+- Directory migration generator syntax and fixture compatibility — passed in prior checks.
+- Live website/DNS, OpenAI provider, remote Supabase migration history/data, RLS/Storage/Auth isolation, and production deployment — not verified from this workspace.
