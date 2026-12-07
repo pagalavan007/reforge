@@ -1,0 +1,140 @@
+/* ==========================================================================
+   ReachForge auth (Set 4A): /login and /signup, one continuous hero scene
+   A = Palette A (royal, burnt orange, ink, champagne): the full-bleed atmosphere
+   B = Palette B (midnight, emerald, champagne, warm white): form type + focus
+   C = vermilion (action, errors), cobalt tint (information)
+   Reuses landing tokens, logo, eyebrow, button and keyframes. No `cursor` rules, so the
+   project's custom cursor stays untouched.
+   ========================================================================== */
+
+.rf-landing.rf-auth {
+  --rf-focus: #3fbf9e;            /* emerald, lightened for contrast on ink */
+  --rf-info: #86a3f7;             /* cobalt, lightened for contrast on ink */
+  --rf-muted: rgba(245, 241, 232, 0.76);
+  --rf-line: rgba(233, 217, 181, 0.34);
+  --rf-pad-x: max(var(--rf-gutter), env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--a-ink);
+  color: var(--b-white);
+}
+
+/* ---------- full-bleed scene (fixed: stays while the form scrolls) ---------- */
+.rf-auth__bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--a-ink); }
+.rf-auth__orbit-wrap { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(50% - 21rem), transparent calc(50% - 17rem), transparent calc(50% + 17rem), #000 calc(50% + 21rem)); mask-image: linear-gradient(90deg, #000 calc(50% - 21rem), transparent calc(50% - 17rem), transparent calc(50% + 17rem), #000 calc(50% + 21rem)); }
+.rf-auth__royal { position: absolute; inset: 0; background: radial-gradient(80% 62% at 50% -6%, rgba(52, 32, 91, 0.98) 0%, rgba(52, 32, 91, 0.5) 45%, transparent 75%), radial-gradient(34% 40% at 12% 22%, rgba(40, 85, 217, 0.18), transparent 72%), radial-gradient(30% 36% at 90% 30%, rgba(52, 32, 91, 0.5), transparent 72%); }
+.rf-auth__horizon { position: absolute; left: -10%; right: -10%; bottom: -30%; height: 78%; background: radial-gradient(48% 52% at 50% 100%, rgba(233, 220, 203, 0.24), transparent 70%), radial-gradient(70% 70% at 50% 100%, rgba(184, 92, 56, 0.8), rgba(184, 92, 56, 0.2) 48%, transparent 72%); animation: rf-breathe 12s ease-in-out infinite alternate; }
+/* keeps the form legible where it meets the glow */
+.rf-auth__fade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(21, 18, 29, 0.18) 100%); }
+
+/* connections circling below the horizon: only the upper arcs show */
+.rf-auth__orbit { position: absolute; left: 50%; bottom: -4rem; width: 0; height: 0; }
+.rf-auth__orbit i { position: absolute; left: 0; top: 0; translate: -50% -50%; border: 1px solid rgba(233, 220, 203, 0.12); border-radius: 50%; animation: rf-auth-orbit linear infinite; }
+.rf-auth__orbit i::after { content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 18px 2px var(--dot); }
+.rf-auth__orbit i:nth-child(1) { width: min(70vw, 46rem); height: min(70vw, 46rem); --dot: #3fbf9e; animation-duration: 90s; }
+.rf-auth__orbit i:nth-child(2) { width: min(104vw, 72rem); height: min(104vw, 72rem); --dot: #86a3f7; animation-duration: 130s; animation-direction: reverse; }
+.rf-auth__orbit i:nth-child(3) { width: min(140vw, 98rem); height: min(140vw, 98rem); --dot: #f04432; animation-duration: 180s; }
+@keyframes rf-auth-orbit { to { rotate: 360deg; } }
+
+/* ---------- top bar ---------- */
+.rf-auth__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--rf-nav-h); padding-inline: var(--rf-pad-x); animation: rf-fade 1s ease 0.1s backwards; }
+.rf-auth__bar .rf-logo { color: var(--a-champagne); }
+.rf-auth__back { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0; font-size: 0.88rem; font-weight: 500; color: var(--rf-muted); transition: color 0.3s; }
+.rf-auth__back svg { transition: transform 0.5s var(--rf-ease); }
+.rf-auth__back:hover { color: var(--b-white); }
+.rf-auth__back:hover svg { transform: translateX(-3px); }
+
+/* ---------- centred hero column ---------- */
+.rf-auth__main { flex: 1; display: flex; align-items: center; justify-content: center; padding: clamp(0.5rem, 2vh, 1.5rem) var(--rf-pad-x); }
+.rf-auth__content { width: 100%; max-width: 30rem; padding: 1rem 0; animation: rf-rise 0.9s var(--rf-ease) 0.1s backwards; }
+.rf-auth__eyebrow { justify-content: center; margin-bottom: clamp(1rem, 2.5vh, 1.6rem); animation: none; }
+.rf-auth__title { margin: 0; text-align: center; font-family: var(--rf-font-serif), Georgia, serif; font-weight: 400; font-size: clamp(3rem, 8vw, 5rem); line-height: 0.98; letter-spacing: -0.03em; color: var(--b-white); text-wrap: balance; }
+.rf-auth__intro { max-width: 26rem; margin: 1rem auto 0; text-align: center; font-size: 1.02rem; line-height: 1.65; color: var(--rf-muted); }
+
+/* ---------- form ---------- */
+.rf-form { display: grid; gap: 1.35rem; margin-top: clamp(1.75rem, 4vh, 2.75rem); }
+
+.rf-field__label { display: block; margin: 0; font-size: 0.86rem; font-weight: 600; color: rgba(245, 241, 232, 0.88); }
+.rf-field__control { position: relative; display: flex; align-items: center; border-bottom: 1px solid var(--rf-line); transition: border-color 0.3s; }
+.rf-field__control::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--rf-focus); transform: scaleX(0); transform-origin: left; transition: transform 0.55s var(--rf-ease), background-color 0.3s; }
+.rf-field__control:focus-within::after { transform: scaleX(1); }
+.rf-field__control:hover { border-color: rgba(233, 217, 181, 0.55); }
+
+.rf-auth .rf-field__input { flex: 1; min-width: 0; margin: 0; padding: 0.8rem 0 0.75rem; border: 0; border-radius: 0; outline: 0; background: transparent; color: var(--b-white); font: inherit; font-size: 1.125rem; line-height: 1.4; }
+.rf-auth .rf-field__input:focus-visible { outline: 0; }
+.rf-auth .rf-field__input::placeholder { color: rgba(245, 241, 232, 0.42); }
+.rf-auth .rf-field__input:-webkit-autofill,
+.rf-auth .rf-field__input:-webkit-autofill:focus { -webkit-text-fill-color: var(--b-white); caret-color: var(--b-white); box-shadow: 0 0 0 100px var(--b-midnight) inset; transition: background-color 9999s ease 0s; }
+
+.rf-field__toggle { flex-shrink: 0; min-width: 3.25rem; min-height: 2.75rem; margin: 0 0 0 0.5rem; padding: 0 0 0 0.5rem; border: 0; background: transparent; color: var(--b-white); font: inherit; font-size: 0.82rem; font-weight: 600; text-align: right; text-decoration: underline; text-decoration-color: rgba(245, 241, 232, 0.35); text-underline-offset: 0.3em; transition: text-decoration-color 0.3s; }
+.rf-field__toggle:hover { text-decoration-color: var(--b-white); }
+
+.rf-field__msg:not(:empty) { margin-top: 0.55rem; }
+.rf-field__hint, .rf-field__error { margin: 0; font-size: 0.84rem; line-height: 1.5; }
+.rf-field__hint { color: var(--rf-muted); }
+.rf-field__error { display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 500; color: var(--c-vermilion); animation: rf-fade 0.35s ease backwards; }
+.rf-field__error svg { flex-shrink: 0; margin-top: 0.2rem; }
+.rf-field.has-error .rf-field__control { border-color: var(--c-vermilion); }
+.rf-field.has-error .rf-field__control::after { background: var(--c-vermilion); transform: scaleX(1); }
+
+/* forgot password */
+.rf-form__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.25rem 1.5rem; margin-top: -0.25rem; }
+
+.rf-form__row--split { justify-content: space-between; }
+.rf-form__note { margin: -0.6rem 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--rf-muted); }
+
+/* remember me: native checkbox kept (keyboard, screen readers), drawn as a square box */
+.rf-check { position: relative; display: inline-flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; font-size: 0.9rem; font-weight: 500; color: rgba(245, 241, 232, 0.88); user-select: none; }
+.rf-check input { position: absolute; inset: 0 auto 0 0; width: 1.25rem; height: 100%; margin: 0; opacity: 0; }
+.rf-check__box { display: grid; place-items: center; flex-shrink: 0; width: 1.15rem; height: 1.15rem; border: 1px solid rgba(233, 217, 181, 0.6); color: transparent; transition: border-color 0.3s, background-color 0.3s, color 0.3s; }
+.rf-check:hover .rf-check__box { border-color: var(--b-white); }
+.rf-check input:checked + .rf-check__box { background: var(--rf-focus); border-color: var(--rf-focus); color: var(--a-ink); }
+.rf-check input:focus-visible + .rf-check__box { outline: 2px solid var(--rf-focus); outline-offset: 3px; }
+
+/* links */
+.rf-auth__link { position: relative; display: inline-block; padding: 0.25rem 0; font-weight: 600; color: var(--b-white); }
+.rf-auth__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.1rem; height: 1px; background: var(--a-orange); transform-origin: left; transition: transform 0.5s var(--rf-ease), background-color 0.3s; }
+.rf-auth__link:hover::after { background: var(--b-white); transform: scaleX(0.55); }
+.rf-form__row .rf-auth__link { font-size: 0.9rem; }
+
+/* submit */
+.rf-form__submit { display: grid; gap: 1rem; margin-top: 0.5rem; }
+.rf-auth__submit { width: 100%; justify-content: space-between; }
+.rf-auth__submit[aria-disabled="true"] { opacity: 0.78; }
+.rf-auth__submit[aria-disabled="true"]:hover { transform: none; background: var(--c-vermilion); box-shadow: 0 14px 34px -16px rgba(240, 68, 50, 0.85); }
+.rf-auth__submit[aria-disabled="true"]:hover .rf-btn__disc { transform: none; }
+.rf-auth__spinner { animation: rf-auth-spin 0.8s linear infinite; }
+@keyframes rf-auth-spin { to { transform: rotate(360deg); } }
+
+/* honest "not connected" notice: information, so cobalt rather than vermilion */
+.rf-auth__status:not(:empty) { margin-top: 0.25rem; }
+.rf-auth__notice { margin: 0; padding: 0.15rem 0 0.15rem 1rem; border-left: 2px solid var(--rf-info); font-size: 0.9rem; line-height: 1.6; color: rgba(245, 241, 232, 0.9); animation: rf-fade 0.4s ease backwards; }
+
+.rf-auth__notice--error { border-left-color: var(--c-vermilion); }
+.rf-auth__notice--success { border-left-color: var(--rf-focus); }
+
+/* single-purpose states on /reset-password: checking, link problem, done */
+.rf-auth__panel { display: grid; gap: 1.5rem; margin-top: clamp(1.75rem, 4vh, 2.75rem); }
+.rf-auth__panel--wait { grid-auto-flow: column; justify-content: center; align-items: center; gap: 0.9rem; color: var(--rf-muted); }
+.rf-auth__panel--wait p { margin: 0; font-size: 0.95rem; }
+.rf-auth__submit--link { text-align: center; justify-content: center; }
+.rf-auth__panel .rf-auth__switch { margin-top: 0; }
+/* confirmation-link problem, shown above the sign-in form */
+.rf-auth__notice--banner { margin-top: clamp(1.75rem, 4vh, 2.75rem); }
+.rf-auth__notice--banner p { margin: 0; }
+.rf-auth__notice--banner .rf-auth__link { margin-top: 0.4rem; font-size: 0.9rem; }
+.rf-auth__switch { margin: 0.75rem 0 0; text-align: center; padding-top: 1.5rem; border-top: 1px solid var(--rf-hair); font-size: 0.95rem; color: var(--rf-muted); }
+
+/* ---------- foot ---------- */
+.rf-auth__foot { padding: 1.25rem var(--rf-pad-x) calc(1.75rem + env(safe-area-inset-bottom, 0px)); text-align: center; }
+.rf-auth__steps { display: none; margin: 0 auto 1.5rem; padding: 0; max-width: 60rem; list-style: none; }
+.rf-auth__steps li { display: flex; align-items: center; gap: 0.8rem; padding-top: 1rem; border-top: 1px solid rgba(233, 220, 203, 0.2); font-size: 0.95rem; font-weight: 600; color: var(--b-white); text-align: left; }
+.rf-auth__steps li::before { content: ""; flex-shrink: 0; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px var(--c); }
+@media (min-width: 800px) { .rf-auth__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+.rf-auth__tag { margin: 0; font-family: var(--rf-font-serif), Georgia, serif; font-size: 1.25rem; color: var(--a-champagne); }
+
+@media (max-width: 400px) { .rf-auth__back { font-size: 0.82rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .rf-auth *, .rf-auth *::before, .rf-auth *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}

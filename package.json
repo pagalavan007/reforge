@@ -4,12 +4,28 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "predev": "node scripts/prepare-pdf-worker.mjs",
     "build": "next build",
+    "prebuild": "node scripts/prepare-pdf-worker.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:resume": "node --test tests/resume-processing.test.mjs",
+    "test:dashboard": "node --test tests/dashboard-queries.test.mjs",
+    "test:directory": "node --test tests/directory-core.test.mjs",
+    "test:discover": "node --test tests/discover.test.mjs",
+    "test:match": "node --test tests/founder-match.test.mjs",
+    "test:email": "node --test tests/email-drafts.test.mjs",
+    "test:email-generation": "node --test tests/email-generation.test.mjs",
+    "test:outreach": "node --test tests/outreach-workflow.test.mjs",
+    "test:auth": "node --test tests/auth-routing.test.mjs",
+    "test": "node --test"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "mammoth": "^1.13.1",
     "next": "16.5.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -20,6 +36,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "jszip": "^3.10.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

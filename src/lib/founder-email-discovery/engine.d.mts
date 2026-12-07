@@ -1,0 +1,23 @@
+export type DiscoveryResult = {
+  email: string;
+  startupId: string | null;
+  startupSlug: string | null;
+  startupName: string | null;
+  status: "DISCOVERED" | "INFERRED" | "DOMAIN_VALID" | "VERIFIED" | "UNVERIFIED";
+  verificationStatus: "DOMAIN_VALID" | "UNVERIFIED";
+  sourceName: string;
+  sourceUrl: string | null;
+  method: string;
+  association: "founder_mentioned_near_address" | "founder_name_in_address";
+  confidence: string;
+  discoveredAt: string;
+  verificationAt: string | null;
+  notes: string;
+};
+export function normalizeEmail(value: unknown): string;
+export function isValidEmailSyntax(value: unknown): boolean;
+export function emailBelongsToDomain(value: unknown, domain: unknown): boolean;
+export function extractPublicEmails(html: unknown, domain: unknown, founderName?: string): { email: string; association: "founder_mentioned_near_address" | "founder_name_in_address" }[];
+export function classifyMailDomain(mxRecords: unknown): { status: "DOMAIN_VALID" | "UNVERIFIED"; notes: string };
+export function confidenceFor(association: string, domainStatus: string): string;
+export function sanitizeDiscoveryResult(result: unknown): DiscoveryResult | null;

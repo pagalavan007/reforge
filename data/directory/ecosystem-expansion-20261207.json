@@ -1,0 +1,105 @@
+{
+  "reviewed_on": "2026-12-07",
+  "source_note": "Company and founder facts reviewed against official company pages on 2026-12-07. Unknown fields are intentionally omitted.",
+  "startups": [
+    {
+      "slug": "postman",
+      "name": "Postman",
+      "description": "An API platform for building, testing, documenting, and collaborating on APIs.",
+      "website_url": "https://www.postman.com",
+      "industry": "Developer Tools",
+      "sub_industry": "API Platform",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "stage": "Series B and later",
+      "source_urls": ["https://www.postman.com/company/about-postman/", "https://www.postman.com/company/press-media/", "https://blog.postman.com/postman-announces-series-d/"],
+      "field_sources": {
+        "name": ["https://www.postman.com/company/about-postman/"],
+        "description": ["https://www.postman.com/company/about-postman/"],
+        "website_url": ["https://www.postman.com/company/about-postman/"],
+        "industry": ["https://www.postman.com/company/about-postman/"],
+        "sub_industry": ["https://www.postman.com/company/about-postman/"],
+        "city": ["https://www.postman.com/company/press-media/"],
+        "state": ["https://www.postman.com/company/press-media/"],
+        "stage": ["https://blog.postman.com/postman-announces-series-d/"]
+      },
+      "founders": [
+        {"full_name": "Abhinav Asthana", "bio": "Postman's CEO and co-founder. He began Postman as a project to simplify API testing.", "role": "Co-founder", "source_urls": ["https://www.postman.com/company/about-postman/"], "field_sources": {"full_name": ["https://www.postman.com/company/about-postman/"], "bio": ["https://www.postman.com/company/about-postman/"]}},
+        {"full_name": "Ankit Sobti", "bio": "Postman co-founder and CTO. The company biography notes prior engineering roles at Adobe and Yahoo.", "role": "Co-founder", "source_urls": ["https://www.postman.com/company/about-postman/", "https://www.postman.com/company/press-media/"], "field_sources": {"full_name": ["https://www.postman.com/company/about-postman/"], "bio": ["https://www.postman.com/company/press-media/"]}},
+        {"full_name": "Abhijit Kane", "bio": "Postman co-founder and product architect. The company biography notes prior software engineering roles at Adobe, Walmart, and TeliportMe.", "role": "Co-founder", "source_urls": ["https://www.postman.com/company/about-postman/", "https://www.postman.com/company/press-media/"], "field_sources": {"full_name": ["https://www.postman.com/company/about-postman/"], "bio": ["https://www.postman.com/company/press-media/"]}}
+      ]
+    },
+    {
+      "slug": "skyroot-aerospace",
+      "name": "Skyroot Aerospace",
+      "description": "An aerospace company developing launch vehicles and space transportation systems in Hyderabad.",
+      "website_url": "https://www.skyroot.in",
+      "industry": "Aerospace",
+      "sub_industry": "Space Transportation",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "founded_year": 2018,
+      "source_urls": ["https://www.skyroot.in/about-skyroot"],
+      "field_sources": {"name": ["https://www.skyroot.in/about-skyroot"], "description": ["https://www.skyroot.in/about-skyroot"], "website_url": ["https://www.skyroot.in/about-skyroot"], "industry": ["https://www.skyroot.in/about-skyroot"], "sub_industry": ["https://www.skyroot.in/about-skyroot"], "city": ["https://www.skyroot.in/about-skyroot"], "state": ["https://www.skyroot.in/about-skyroot"], "founded_year": ["https://www.skyroot.in/about-skyroot"]},
+      "founders": [
+        {"full_name": "Pawan Kumar Chandana", "bio": "Skyroot co-founder and CEO; the company describes him as a space scientist turned entrepreneur.", "role": "Co-founder and CEO", "source_urls": ["https://www.skyroot.in/about-skyroot"], "field_sources": {"full_name": ["https://www.skyroot.in/about-skyroot"], "bio": ["https://www.skyroot.in/about-skyroot"]}},
+        {"full_name": "Naga Bharath Daka", "bio": "Skyroot co-founder; the company describes him as a space scientist turned entrepreneur.", "role": "Co-founder", "source_urls": ["https://www.skyroot.in/about-skyroot"], "field_sources": {"full_name": ["https://www.skyroot.in/about-skyroot"], "bio": ["https://www.skyroot.in/about-skyroot"]}}
+      ]
+    },
+    {
+      "slug": "fynd",
+      "name": "Fynd",
+      "description": "A retail technology company providing AI-enabled unified commerce and omnichannel retail solutions.",
+      "website_url": "https://www.fynd.com",
+      "industry": "Retail Technology",
+      "sub_industry": "Unified Commerce",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "founded_year": 2012,
+      "source_urls": ["https://www.fynd.com/about-us", "https://www.fynd.com/ai-instructions"],
+      "field_sources": {"name": ["https://www.fynd.com/about-us"], "description": ["https://www.fynd.com/about-us"], "website_url": ["https://www.fynd.com/ai-instructions"], "industry": ["https://www.fynd.com/ai-instructions"], "sub_industry": ["https://www.fynd.com/ai-instructions"], "city": ["https://www.fynd.com/ai-instructions"], "state": ["https://www.fynd.com/ai-instructions"], "founded_year": ["https://www.fynd.com/ai-instructions"]},
+      "founders": [
+        {"full_name": "Farooq Adam", "bio": "Fynd founder who leads the company's commerce ecosystem and partnerships.", "role": "Founder", "source_urls": ["https://www.fynd.com/about-us", "https://www.fynd.com/ai-instructions"], "field_sources": {"full_name": ["https://www.fynd.com/ai-instructions"], "bio": ["https://www.fynd.com/about-us"]}},
+        {"full_name": "Sreeraman Mohan Girija", "bio": "Fynd founder who leads the company's AI initiatives.", "role": "Founder", "source_urls": ["https://www.fynd.com/about-us", "https://www.fynd.com/ai-instructions"], "field_sources": {"full_name": ["https://www.fynd.com/ai-instructions"], "bio": ["https://www.fynd.com/about-us"]}}
+      ]
+    },
+    {
+      "slug": "ofbusiness",
+      "name": "OfBusiness",
+      "description": "A B2B commerce and financing group focused on procurement and working-capital needs of small and medium-sized businesses.",
+      "website_url": "https://www.ofbusiness.com",
+      "industry": "B2B Commerce",
+      "sub_industry": "SME Procurement and Finance",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "founded_year": 2015,
+      "stage": "Series B and later",
+      "source_urls": ["https://www.ofbusiness.com/about", "https://www.ofbusiness.com/about/contact?tab=offices", "https://www.ofbusiness.com/about/team?tab=team", "https://www.ofbusiness.com/press-media/ofbusiness-raises-34-mn-series-d-funding-from-norwest-others/6946", "https://www.ofbusiness.com/press-media/ofbusiness-fy23-operating-revenue-doubles-to-rs-15432-crore-profit-at-rs-463-crore/112090"],
+      "field_sources": {"name": ["https://www.ofbusiness.com/about"], "description": ["https://www.ofbusiness.com/about"], "website_url": ["https://www.ofbusiness.com/about"], "industry": ["https://www.ofbusiness.com/about"], "sub_industry": ["https://www.ofbusiness.com/about"], "city": ["https://www.ofbusiness.com/about/contact?tab=offices"], "state": ["https://www.ofbusiness.com/about/contact?tab=offices"], "founded_year": ["https://www.ofbusiness.com/press-media/ofbusiness-fy23-operating-revenue-doubles-to-rs-15432-crore-profit-at-rs-463-crore/112090"], "stage": ["https://www.ofbusiness.com/press-media/ofbusiness-raises-34-mn-series-d-funding-from-norwest-others/6946"]},
+      "founders": [
+        {"full_name": "Asish Mohapatra", "bio": "OfBusiness co-founder and CEO with previous work in investing, management consulting, and supply-chain operations; the company lists B.Tech and MBA qualifications.", "role": "Co-founder and CEO", "source_urls": ["https://www.ofbusiness.com/about/team?tab=team"], "field_sources": {"full_name": ["https://www.ofbusiness.com/about/team?tab=team"], "bio": ["https://www.ofbusiness.com/about/team?tab=team"]}},
+        {"full_name": "Bhuvan Gupta", "bio": "OfBusiness co-founder and CTO; the company lists prior engineering work at Snapdeal and B.E. and MBA qualifications.", "role": "Co-founder and CTO", "source_urls": ["https://www.ofbusiness.com/about/team?tab=team"], "field_sources": {"full_name": ["https://www.ofbusiness.com/about/team?tab=team"], "bio": ["https://www.ofbusiness.com/about/team?tab=team"]}},
+        {"full_name": "Ruchi Kalra", "bio": "OfBusiness co-founder and CEO of Financial Services; the company lists prior work at McKinsey and Evalueserve.", "role": "Co-founder", "source_urls": ["https://www.ofbusiness.com/about/team?tab=team"], "field_sources": {"full_name": ["https://www.ofbusiness.com/about/team?tab=team"], "bio": ["https://www.ofbusiness.com/about/team?tab=team"]}},
+        {"full_name": "Vasant Sridhar", "bio": "OfBusiness co-founder and Chief Strategy Officer; the company lists a B.Tech from IIT Madras and prior work at ITC.", "role": "Co-founder", "source_urls": ["https://www.ofbusiness.com/about/team?tab=team"], "field_sources": {"full_name": ["https://www.ofbusiness.com/about/team?tab=team"], "bio": ["https://www.ofbusiness.com/about/team?tab=team"]}}
+      ]
+    },
+    {
+      "slug": "firstcry",
+      "name": "FirstCry",
+      "description": "A multi-channel retail platform for mothers', babies', and kids' products.",
+      "website_url": "https://www.firstcry.com",
+      "industry": "E-commerce",
+      "sub_industry": "Parenting and Kids Retail",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "founded_year": 2010,
+      "stage": "Public",
+      "source_urls": ["https://www.firstcry.com/investor-relations/", "https://www.firstcry.com/investor-relations/governance-board-members", "https://www.linkedin.com/company/firstcry/"],
+      "field_sources": {"name": ["https://www.firstcry.com/investor-relations/"], "description": ["https://www.firstcry.com/investor-relations/"], "website_url": ["https://www.firstcry.com/investor-relations/"], "industry": ["https://www.firstcry.com/investor-relations/"], "sub_industry": ["https://www.firstcry.com/investor-relations/"], "city": ["https://www.firstcry.com/investor-relations/", "https://www.firstcry.com/investor-relations/governance-board-members"], "state": ["https://www.firstcry.com/investor-relations/"], "founded_year": ["https://www.firstcry.com/investor-relations/"], "stage": ["https://www.firstcry.com/investor-relations/"]},
+      "founders": [
+        {"full_name": "Supam Maheshwari", "role": "Co-founder and CEO", "source_urls": ["https://www.linkedin.com/company/firstcry/", "https://www.firstcry.com/investor-relations/governance-board-members"], "field_sources": {"full_name": ["https://www.linkedin.com/company/firstcry/"]}},
+        {"full_name": "Amitava Saha", "role": "Co-founder", "source_urls": ["https://www.linkedin.com/company/firstcry/"], "field_sources": {"full_name": ["https://www.linkedin.com/company/firstcry/"]}}
+      ]
+    }
+  ]
+}
